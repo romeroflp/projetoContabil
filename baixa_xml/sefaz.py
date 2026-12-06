@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import gzip
+import re
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
@@ -148,18 +149,28 @@ class DistDFeClient:
 
 class MockClient:
     """Simula a SEFAZ: `total` documentos, em lotes de 50, 1 a cada 3 é só resumo (resNFe).
-    As datas de emissão se espalham por ~60 dias para dar para testar o filtro de período."""
+    As datas de emissão se espalham por ~60 dias para dar para testar o filtro de período.
+    Depois de `registrar_ciencia`, o resumo vira procNFe (XML completo) em um NSU novo, como na SEFAZ."""
 
     def __init__(self, total=120, lote=50, inicio=date(2026, 9, 15), atraso=0.0):
         self.total, self.lote, self.inicio, self.atraso = total, lote, inicio, atraso
+        self.manifestadas: list[str] = []  # chaves com ciência registrada (viram NSUs novos)
 
-    def _doc(self, n: int) -> Documento:
+    @property
+    def total_atual(self) -> int:
+        return self.total + len(self.manifestadas)
+
+    def _chave(self, n: int) -> str:
+        emissao = self.inicio + timedelta(days=n % 60)
+        return f"33{emissao:%y%m}11222333000181" + f"55001{n:09d}1{n:08d}0"
+
+    def _doc(self, n: int, completo: bool = False) -> Documento:
         emissao = self.inicio + timedelta(days=n % 60)
         cnpj_emit = "11222333000181"
-        chave = f"33{emissao:%y%m}{cnpj_emit}55001{n:09d}1{n:08d}0"
+        chave = self._chave(n)
         dh = f"{emissao.isoformat()}T10:00:00-03:00"
         ns = 'xmlns="http://www.portalfiscal.inf.br/nfe"'
-        if n % 3 == 0:
+        if n % 3 == 0 and not completo:
             xml = (f'<resNFe {ns} versao="1.01"><chNFe>{chave}</chNFe><CNPJ>{cnpj_emit}</CNPJ>'
                    f"<xNome>Fornecedor Demo {n}</xNome><dhEmi>{dh}</dhEmi><vNF>10.00</vNF></resNFe>")
             return Documento(f"{n:015d}", "resNFe_v1.01.xsd", xml)
@@ -171,15 +182,34 @@ class MockClient:
                "</protNFe></nfeProc>")
         return Documento(f"{n:015d}", "procNFe_v4.00.xsd", xml)
 
+    def registrar_ciencia(self, chave: str) -> tuple[int, str]:
+        """Devolve (cStat, xMotivo) como o RecepcaoEvento faria."""
+        n = int(chave[25:34]) if re.fullmatch(r"\d{44}", chave) else 0
+        if not (1 <= n <= self.total) or n % 3 != 0 or self._chave(n) != chave:
+            return 217, "Rejeicao: NF-e nao consta na base de dados da SEFAZ"
+        if chave in self.manifestadas:
+            return 573, "Rejeicao: Duplicidade de evento"
+        self.manifestadas.append(chave)
+        return 135, "Evento registrado e vinculado a NF-e"
+
     def consultar(self, ult_nsu: str) -> Lote:
         if self.atraso:
             time.sleep(self.atraso)
         ult = int(ult_nsu)
-        maxn = f"{self.total:015d}"
-        if ult > self.total:
+        total = self.total_atual
+        maxn = f"{total:015d}"
+        if ult > total:
             return Lote(589, "Rejeicao: Numero do NSU informado superior ao maior NSU da base", ult_nsu, maxn)
-        if ult == self.total:
+        if ult == total:
             return Lote(137, "Nenhum documento localizado", ult_nsu, maxn)
-        fim = min(ult + self.lote, self.total)
-        docs = [self._doc(n) for n in range(ult + 1, fim + 1)]
+        fim = min(ult + self.lote, total)
+        docs = []
+        for nsu in range(ult + 1, fim + 1):
+            if nsu <= self.total:
+                docs.append(self._doc(nsu))
+            else:  # nota que recebeu ciência: agora vem o XML completo, com NSU novo
+                n = int(self.manifestadas[nsu - self.total - 1][25:34])
+                doc = self._doc(n, completo=True)
+                doc.nsu = f"{nsu:015d}"
+                docs.append(doc)
         return Lote(138, "Documento localizado", f"{fim:015d}", maxn, docs)

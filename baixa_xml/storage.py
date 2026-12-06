@@ -27,6 +27,7 @@ class Config:
     periodo_ate: str = ""  # dd/mm/aaaa
     verify_ssl: bool | str = True  # True, False ou caminho de um bundle de CAs (ICP-Brasil)
     nsus: dict[str, str] = field(default_factory=dict)  # "CNPJ-ambiente" -> último NSU
+    pendentes: dict[str, list[str]] = field(default_factory=dict)  # "CNPJ-ambiente" -> chaves que só vieram como resumo
 
     @staticmethod
     def _chave(cnpj: str, ambiente: int) -> str:
@@ -37,6 +38,22 @@ class Config:
 
     def set_nsu(self, cnpj: str, ambiente: int, nsu: str) -> None:
         self.nsus[self._chave(cnpj, ambiente)] = nsu.zfill(15)
+
+    def get_pendentes(self, cnpj: str, ambiente: int) -> list[str]:
+        return list(self.pendentes.get(self._chave(cnpj, ambiente), []))
+
+    def add_pendentes(self, cnpj: str, ambiente: int, chaves: list[str]) -> None:
+        atuais = self.pendentes.get(self._chave(cnpj, ambiente), [])
+        self.pendentes[self._chave(cnpj, ambiente)] = list(dict.fromkeys(atuais + list(chaves)))
+
+    def remove_pendentes(self, cnpj: str, ambiente: int, chaves: list[str]) -> None:
+        k = self._chave(cnpj, ambiente)
+        tirar = set(chaves)
+        restantes = [c for c in self.pendentes.get(k, []) if c not in tirar]
+        if restantes:
+            self.pendentes[k] = restantes
+        else:
+            self.pendentes.pop(k, None)
 
 
 def carregar() -> Config:

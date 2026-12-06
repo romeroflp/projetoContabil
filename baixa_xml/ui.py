@@ -15,6 +15,8 @@ import ttkbootstrap as ttk
 from . import storage
 from .certificado import CertificadoError, CertInfo, ler_certificado
 from .downloader import Resultado, baixar
+from .manifestacao import (ManifestadorPfx, ManifestadorWindows, MockManifestador, ResultadoManifestacao,
+                           manifestar_ciencia)
 from .sefaz import NSU_ZERO, UF_CODIGO, DistDFeClient, MockClient
 from .windows_store import IS_WINDOWS, DistDFeWindowsClient, listar_certificados_windows
 
@@ -49,6 +51,8 @@ class App:
         self.fila: queue.Queue = queue.Queue()
         self.cancel = threading.Event()
         self.rodando = False
+        self._mock: MockClient | None = None  # a base simulada precisa persistir entre baixar e manifestar
+        self._mostrar_pasta = False
 
         self.root = ttk.Window(title="Baixar XML NF-e", themename="flatly", size=(620, 720), minsize=(580, 600))
         self.root.protocol("WM_DELETE_WINDOW", self._fechar)
@@ -113,12 +117,15 @@ class App:
         self.b_avanc = ttk.Button(f, text="Avançado ▸", bootstyle="link", command=self._toggle_avancado)
         self.b_avanc.grid(row=6, column=0, columnspan=3, sticky="w", pady=(10, 0))
         self.f_avanc = ttk.Frame(f)
-        ttk.Label(self.f_avanc, text="Último NSU").pack(side="left")
-        ttk.Entry(self.f_avanc, textvariable=self.v_nsu, width=18).pack(side="left", padx=8)
+        ttk.Label(self.f_avanc, text="Último NSU").grid(row=0, column=0, sticky="w")
+        ttk.Entry(self.f_avanc, textvariable=self.v_nsu, width=18).grid(row=0, column=1, padx=8)
         ttk.Button(self.f_avanc, text="Zerar", bootstyle="secondary-outline",
-                   command=lambda: self.v_nsu.set(NSU_ZERO)).pack(side="left")
+                   command=lambda: self.v_nsu.set(NSU_ZERO)).grid(row=0, column=2)
+        ttk.Button(self.f_avanc, text="Limpar pendentes", bootstyle="secondary-outline",
+                   command=self._limpar_pendentes).grid(row=0, column=3, padx=(8, 0))
         ttk.Checkbutton(self.f_avanc, text="Modo demonstração", variable=self.v_demo,
-                        command=self._atualizar_nsu, bootstyle="round-toggle").pack(side="left", padx=16)
+                        command=self._atualizar_nsu, bootstyle="round-toggle").grid(
+            row=1, column=0, columnspan=4, sticky="w", pady=(8, 0))
 
         self.f_botoes = ttk.Frame(f)
         self.f_botoes.grid(row=8, column=0, columnspan=3, sticky="ew", pady=(18, 10))
@@ -133,7 +140,11 @@ class App:
         self.barra.grid(row=9, column=0, columnspan=3, sticky="ew")
         self.l_status = ttk.Label(f, textvariable=self.v_status, wraplength=540, justify="left")
         self.l_status.grid(row=10, column=0, columnspan=3, sticky="w", pady=(10, 0))
-        self.b_abrir = ttk.Button(f, text="Abrir pasta", bootstyle="link", command=lambda: abrir_pasta(self.v_pasta.get()))
+        self.f_acoes = ttk.Frame(f)
+        self.b_abrir = ttk.Button(self.f_acoes, text="Abrir pasta", bootstyle="link",
+                                  command=lambda: abrir_pasta(self.v_pasta.get()))
+        self.b_manif = ttk.Button(self.f_acoes, text="Manifestar ciência", bootstyle="warning-outline",
+                                  command=self.manifestar)
 
         self.b_log = ttk.Button(f, text="Detalhes ▸", bootstyle="link", command=self._toggle_log)
         self.b_log.grid(row=12, column=0, columnspan=3, sticky="w", pady=(10, 0))
@@ -176,6 +187,37 @@ class App:
     def _atualizar_nsu(self) -> None:
         cnpj, amb = self._chave_nsu()
         self.v_nsu.set(self.cfg.get_nsu(cnpj, amb) if cnpj else NSU_ZERO)
+        self._atualizar_acoes()
+
+    # ---------- pendentes de ciência da operação ----------
+    def _pendentes(self) -> list[str]:
+        cnpj, amb = self._chave_nsu()
+        return self.cfg.get_pendentes(cnpj, amb) if cnpj else []
+
+    def _atualizar_acoes(self) -> None:
+        n = len(self._pendentes())
+        self.b_abrir.pack_forget()
+        self.b_manif.pack_forget()
+        if self._mostrar_pasta:
+            self.b_abrir.pack(side="left")
+        if n:
+            self.b_manif.configure(text=f"Manifestar ciência ({n})", state="disabled" if self.rodando else "normal")
+            self.b_manif.pack(side="left", padx=12)
+        if self._mostrar_pasta or n:
+            self.f_acoes.grid(row=11, column=0, columnspan=3, sticky="w", pady=(4, 0))
+        else:
+            self.f_acoes.grid_remove()
+
+    def _limpar_pendentes(self) -> None:
+        cnpj, amb = self._chave_nsu()
+        n = len(self._pendentes())
+        if not n or not messagebox.askyesno(
+                "Limpar pendentes", f"Esquecer as {n} notas que aguardam ciência? Nada é enviado à SEFAZ.",
+                parent=self.root):
+            return
+        self.cfg.remove_pendentes(cnpj, amb, self._pendentes())
+        storage.salvar(self.cfg)
+        self._atualizar_acoes()
 
     def escolher_certificado(self) -> None:
         caminho = filedialog.askopenfilename(title="Certificado digital A1",
@@ -301,14 +343,8 @@ class App:
         if not periodo:
             return
         demo = self.v_demo.get()
-        if not demo and not self.cert:
-            if self.origem == "pfx" and self.v_pfx.get():
-                if not self._carregar_certificado(self.v_pfx.get()):
-                    return
-            else:
-                messagebox.showwarning("Certificado", "Escolha um certificado na lista (ou um arquivo .pfx).",
-                                       parent=self.root)
-                return
+        if not self._garantir_cert(demo):
+            return
         nsu = self.v_nsu.get().strip()
         if not nsu.isdigit():
             messagebox.showwarning("NSU", "O NSU deve conter só números.", parent=self.root)
@@ -316,7 +352,8 @@ class App:
         self._form_para_cfg()
         cnpj, amb = self._chave_nsu()
         if demo:
-            client = MockClient(atraso=0.5)
+            self._mock = self._mock or MockClient(atraso=0.5)
+            client = self._mock
         elif self.origem == "windows":
             client = DistDFeWindowsClient(self.cert.thumbprint, cnpj, self.v_uf.get(), amb)
         else:
@@ -326,7 +363,8 @@ class App:
         self.rodando = True
         self.b_baixar.configure(state="disabled")
         self.b_cancel.configure(state="normal")
-        self.b_abrir.grid_remove()
+        self._mostrar_pasta = False
+        self._atualizar_acoes()
         self.barra.configure(value=0)
         self.v_status.set("Baixando…")
         self.l_status.configure(bootstyle="default")
@@ -347,6 +385,89 @@ class App:
     def cert_path(self) -> str:
         return self.v_pfx.get()
 
+    def _garantir_cert(self, demo: bool) -> bool:
+        if demo or self.cert:
+            return True
+        if self.origem == "pfx" and self.v_pfx.get():
+            return self._carregar_certificado(self.v_pfx.get())
+        messagebox.showwarning("Certificado", "Escolha um certificado na lista (ou um arquivo .pfx).",
+                               parent=self.root)
+        return False
+
+    # ---------- ciência da operação (evento 210210) ----------
+    def manifestar(self) -> None:
+        if self.rodando:
+            return
+        demo = self.v_demo.get()
+        if not self._garantir_cert(demo):
+            return
+        cnpj, amb = self._chave_nsu()
+        chaves = self._pendentes()
+        if not chaves:
+            return
+        dono = "a empresa (demonstração)" if demo else f"o CNPJ {self.cert.cnpj_formatado}"
+        if not messagebox.askyesno(
+                "Manifestar ciência da operação",
+                f"Isto registra na SEFAZ a Ciência da Operação (evento 210210) de {len(chaves)} notas "
+                f"emitidas contra {dono}, no ambiente {self.v_amb.get()}.\n\n"
+                "É um ato fiscal em nome da empresa e não pode ser desfeito.\n\nContinuar?",
+                icon="warning", default="no", parent=self.root):
+            return
+        self._form_para_cfg()
+        if demo:
+            self._mock = self._mock or MockClient(atraso=0.5)
+            man = MockManifestador(self._mock)
+        elif self.origem == "windows":
+            man = ManifestadorWindows(self.cert.thumbprint, cnpj, amb)
+        else:
+            man = ManifestadorPfx(self.v_pfx.get(), self.senha, cnpj, amb, verify=self.cfg.verify_ssl)
+        self.cancel.clear()
+        self.rodando = True
+        self.b_baixar.configure(state="disabled")
+        self.b_cancel.configure(state="normal")
+        self._atualizar_acoes()
+        self.barra.configure(value=0)
+        self.v_status.set("Registrando ciência da operação…")
+        self.l_status.configure(bootstyle="default")
+        self._escrever_log(f"Manifestação: {len(chaves)} notas ({self.v_amb.get()}"
+                           + (", demonstração)" if demo else ")"))
+
+        def trabalho() -> None:
+            r = manifestar_ciencia(man, chaves,
+                                   on_log=lambda m: self.fila.put(("log", m)),
+                                   on_progress=lambda a, b: self.fila.put(("prog", a, b)),
+                                   cancel=self.cancel)
+            self.fila.put(("fim_manif", r))
+
+        threading.Thread(target=trabalho, daemon=True).start()
+
+    def _finalizar_manifestacao(self, r: ResultadoManifestacao) -> None:
+        self.rodando = False
+        self.b_baixar.configure(state="normal")
+        self.b_cancel.configure(state="disabled")
+        cnpj, amb = self._chave_nsu()
+        if cnpj and r.registradas:
+            self.cfg.remove_pendentes(cnpj, amb, r.registradas)
+            storage.salvar(self.cfg)
+        novas = len(r.registradas) - r.ja_registradas
+        partes = [f"Ciência registrada em {novas} notas"]
+        if r.ja_registradas:
+            partes.append(f"{r.ja_registradas} já estavam registradas")
+        if r.rejeitadas:
+            partes.append(f"{len(r.rejeitadas)} rejeitadas (veja Detalhes)")
+        resumo = " · ".join(partes)
+        if r.registradas:
+            resumo += "\nOs XMLs completos podem levar alguns minutos para ficar disponíveis. Depois, clique em Baixar XML."
+        if r.ok and not r.rejeitadas:
+            self.v_status.set(resumo)
+            self.l_status.configure(bootstyle="success")
+            self.barra.configure(value=100)
+        else:
+            self.v_status.set(f"{r.mensagem}\n{resumo}" if not r.ok else resumo)
+            self.l_status.configure(bootstyle="warning" if (r.cancelado or r.registradas) else "danger")
+        self._atualizar_acoes()
+        self._escrever_log(f"Fim da manifestação: {r.mensagem} | {resumo.replace(chr(10), ' ')}")
+
     # ---------- retorno da thread ----------
     def _poll(self) -> None:
         try:
@@ -361,6 +482,8 @@ class App:
                     self._aplicar_lista(item[1], item[2])
                 elif item[0] == "fim":
                     self._finalizar(item[1])
+                elif item[0] == "fim_manif":
+                    self._finalizar_manifestacao(item[1])
         except queue.Empty:
             pass
         self._poll_id = self.root.after(100, self._poll)
@@ -370,8 +493,11 @@ class App:
         self.b_baixar.configure(state="normal")
         self.b_cancel.configure(state="disabled")
         cnpj, amb = self._chave_nsu()
-        if cnpj and (r.ok or r.cancelado or r.salvos or r.nsu_zerado):
-            self.cfg.set_nsu(cnpj, amb, r.ult_nsu)
+        if cnpj:
+            if r.ok or r.cancelado or r.salvos or r.nsu_zerado:
+                self.cfg.set_nsu(cnpj, amb, r.ult_nsu)
+            self.cfg.add_pendentes(cnpj, amb, r.chaves_resumo)
+            self.cfg.remove_pendentes(cnpj, amb, r.chaves_completas)  # o XML completo já chegou
             storage.salvar(self.cfg)
             self._atualizar_nsu()
         partes = [f"{r.salvos} XML salvos"]
@@ -380,8 +506,10 @@ class App:
         if r.fora_periodo:
             partes.append(f"{r.fora_periodo} fora do período")
         resumo = " · ".join(partes)
-        if r.resumos:
-            resumo += f"\n{r.resumos} notas vieram só como resumo (para o XML completo é preciso manifestar a ciência da operação)."
+        pend = len(self._pendentes())
+        if pend:
+            resumo += (f"\n{pend} notas vieram só como resumo. Clique em “Manifestar ciência” "
+                       "para a SEFAZ liberar o XML completo.")
         if r.nsu_zerado:
             resumo += "\nO NSU salvo era inválido e foi reiniciado do zero."
         if r.ok:
@@ -391,8 +519,8 @@ class App:
         else:
             self.v_status.set(f"{r.mensagem}\n{resumo}")
             self.l_status.configure(bootstyle="danger" if not r.cancelado else "warning")
-        if r.salvos or r.existentes:
-            self.b_abrir.grid(row=11, column=0, columnspan=3, sticky="w")
+        self._mostrar_pasta = bool(r.salvos or r.existentes)
+        self._atualizar_acoes()
         self._escrever_log(f"Fim: {r.mensagem} | {resumo.replace(chr(10), ' ')}")
 
     def _fechar(self) -> None:

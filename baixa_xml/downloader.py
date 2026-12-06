@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import threading
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 from typing import Callable
@@ -20,9 +20,11 @@ class Resultado:
     nsu_zerado: bool = False
     salvos: int = 0
     existentes: int = 0
-    fora_periodo: int = 0
-    resumos: int = 0   # notas que vieram só como resumo (precisam de manifestação para o XML completo)
-    outros: int = 0    # eventos etc., ignorados
+    fora_periodo: int = 0   # notas (resumo ou completas) emitidas fora do período escolhido
+    resumos: int = 0        # no período, mas só como resumo: precisam da ciência da operação
+    outros: int = 0         # eventos etc., ignorados
+    chaves_resumo: list[str] = field(default_factory=list)     # chaves dos resumos no período
+    chaves_completas: list[str] = field(default_factory=list)  # chaves cujo XML completo chegou
 
 
 def _data_emissao(root: ET.Element) -> date | None:
@@ -34,10 +36,8 @@ def _data_emissao(root: ET.Element) -> date | None:
 
 
 def _processar(doc: Documento, pasta: Path, de: date | None, ate: date | None, r: Resultado) -> None:
-    if doc.schema.startswith("resNFe"):
-        r.resumos += 1
-        return
-    if not doc.schema.startswith("procNFe"):
+    resumo = doc.schema.startswith("resNFe")
+    if not resumo and not doc.schema.startswith("procNFe"):
         r.outros += 1
         return
     root = ET.fromstring(doc.xml)
@@ -52,6 +52,11 @@ def _processar(doc: Documento, pasta: Path, de: date | None, ate: date | None, r
     if emissao and ((de and emissao < de) or (ate and emissao > ate)):
         r.fora_periodo += 1
         return
+    if resumo:
+        r.resumos += 1
+        r.chaves_resumo.append(chave)
+        return
+    r.chaves_completas.append(chave)
     destino = pasta / f"{chave}-nfe.xml"
     if destino.exists():
         r.existentes += 1

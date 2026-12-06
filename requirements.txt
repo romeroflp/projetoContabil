@@ -2,3 +2,4 @@ ttkbootstrap>=1.10
 cryptography>=42
 requests>=2.31
 requests-pkcs12>=1.22
+lxml>=5.0
