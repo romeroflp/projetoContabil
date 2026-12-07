@@ -1,0 +1,3532 @@
+('C:\\Users\\Felipe '
+ 'Romero\\Documents\\projetoContabil\\build\\BaixaXML\\PYZ-00.pyz',
+ [('PIL',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\__init__.py',
+   'PYMODULE'),
+  ('PIL.AvifImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\AvifImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.BlpImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\BlpImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.BmpImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\BmpImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.BufrStubImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\BufrStubImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.CurImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\CurImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.DcxImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\DcxImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.DdsImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\DdsImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.EpsImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\EpsImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.ExifTags',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ExifTags.py',
+   'PYMODULE'),
+  ('PIL.FitsImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\FitsImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.FliImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\FliImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.FpxImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\FpxImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.FtexImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\FtexImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.GbrImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\GbrImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.GifImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\GifImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.GimpGradientFile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\GimpGradientFile.py',
+   'PYMODULE'),
+  ('PIL.GimpPaletteFile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\GimpPaletteFile.py',
+   'PYMODULE'),
+  ('PIL.GribStubImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\GribStubImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.Hdf5StubImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\Hdf5StubImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.IcnsImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\IcnsImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.IcoImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\IcoImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.ImImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.Image',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\Image.py',
+   'PYMODULE'),
+  ('PIL.ImageChops',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageChops.py',
+   'PYMODULE'),
+  ('PIL.ImageCms',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageCms.py',
+   'PYMODULE'),
+  ('PIL.ImageColor',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageColor.py',
+   'PYMODULE'),
+  ('PIL.ImageDraw',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageDraw.py',
+   'PYMODULE'),
+  ('PIL.ImageDraw2',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageDraw2.py',
+   'PYMODULE'),
+  ('PIL.ImageFile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageFile.py',
+   'PYMODULE'),
+  ('PIL.ImageFilter',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageFilter.py',
+   'PYMODULE'),
+  ('PIL.ImageFont',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageFont.py',
+   'PYMODULE'),
+  ('PIL.ImageGrab',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageGrab.py',
+   'PYMODULE'),
+  ('PIL.ImageMode',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageMode.py',
+   'PYMODULE'),
+  ('PIL.ImageOps',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageOps.py',
+   'PYMODULE'),
+  ('PIL.ImagePalette',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImagePalette.py',
+   'PYMODULE'),
+  ('PIL.ImagePath',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImagePath.py',
+   'PYMODULE'),
+  ('PIL.ImageQt',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageQt.py',
+   'PYMODULE'),
+  ('PIL.ImageSequence',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageSequence.py',
+   'PYMODULE'),
+  ('PIL.ImageShow',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageShow.py',
+   'PYMODULE'),
+  ('PIL.ImageText',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageText.py',
+   'PYMODULE'),
+  ('PIL.ImageTk',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageTk.py',
+   'PYMODULE'),
+  ('PIL.ImageWin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImageWin.py',
+   'PYMODULE'),
+  ('PIL.ImtImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\ImtImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.IptcImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\IptcImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.Jpeg2KImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\Jpeg2KImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.JpegImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\JpegImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.JpegPresets',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\JpegPresets.py',
+   'PYMODULE'),
+  ('PIL.McIdasImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\McIdasImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.MicImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\MicImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.MpegImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\MpegImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.MpoImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\MpoImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.MspImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\MspImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.PaletteFile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PaletteFile.py',
+   'PYMODULE'),
+  ('PIL.PalmImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PalmImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.PcdImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PcdImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.PcxImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PcxImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.PdfImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PdfImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.PdfParser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PdfParser.py',
+   'PYMODULE'),
+  ('PIL.PixarImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PixarImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.PngImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PngImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.PpmImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PpmImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.PsdImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\PsdImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.QoiImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\QoiImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.SgiImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\SgiImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.SpiderImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\SpiderImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.SunImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\SunImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.TgaImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\TgaImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.TiffImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\TiffImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.TiffTags',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\TiffTags.py',
+   'PYMODULE'),
+  ('PIL.WebPImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\WebPImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.WmfImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\WmfImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.XVThumbImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\XVThumbImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.XbmImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\XbmImagePlugin.py',
+   'PYMODULE'),
+  ('PIL.XpmImagePlugin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\XpmImagePlugin.py',
+   'PYMODULE'),
+  ('PIL._binary',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\_binary.py',
+   'PYMODULE'),
+  ('PIL._deprecate',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\_deprecate.py',
+   'PYMODULE'),
+  ('PIL._tkinter_finder',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\_tkinter_finder.py',
+   'PYMODULE'),
+  ('PIL._typing',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\_typing.py',
+   'PYMODULE'),
+  ('PIL._util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\_util.py',
+   'PYMODULE'),
+  ('PIL._version',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\_version.py',
+   'PYMODULE'),
+  ('PIL.features',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PIL\\features.py',
+   'PYMODULE'),
+  ('PyInstaller',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\__init__.py',
+   'PYMODULE'),
+  ('PyInstaller._shared_with_waf',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\_shared_with_waf.py',
+   'PYMODULE'),
+  ('PyInstaller.building',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\building\\__init__.py',
+   'PYMODULE'),
+  ('PyInstaller.building.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\building\\utils.py',
+   'PYMODULE'),
+  ('PyInstaller.compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\compat.py',
+   'PYMODULE'),
+  ('PyInstaller.config',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\config.py',
+   'PYMODULE'),
+  ('PyInstaller.depend',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\depend\\__init__.py',
+   'PYMODULE'),
+  ('PyInstaller.depend.imphookapi',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\depend\\imphookapi.py',
+   'PYMODULE'),
+  ('PyInstaller.exceptions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\exceptions.py',
+   'PYMODULE'),
+  ('PyInstaller.isolated',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\isolated\\__init__.py',
+   'PYMODULE'),
+  ('PyInstaller.isolated._parent',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\isolated\\_parent.py',
+   'PYMODULE'),
+  ('PyInstaller.lib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\lib\\__init__.py',
+   'PYMODULE'),
+  ('PyInstaller.lib.modulegraph',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\lib\\modulegraph\\__init__.py',
+   'PYMODULE'),
+  ('PyInstaller.lib.modulegraph.modulegraph',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\lib\\modulegraph\\modulegraph.py',
+   'PYMODULE'),
+  ('PyInstaller.lib.modulegraph.util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\lib\\modulegraph\\util.py',
+   'PYMODULE'),
+  ('PyInstaller.log',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\log.py',
+   'PYMODULE'),
+  ('PyInstaller.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\utils\\__init__.py',
+   'PYMODULE'),
+  ('PyInstaller.utils.hooks',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\utils\\hooks\\__init__.py',
+   'PYMODULE'),
+  ('PyInstaller.utils.hooks.conda',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\utils\\hooks\\conda.py',
+   'PYMODULE'),
+  ('PyInstaller.utils.misc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\utils\\misc.py',
+   'PYMODULE'),
+  ('PyInstaller.utils.osx',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\utils\\osx.py',
+   'PYMODULE'),
+  ('PyInstaller.utils.win32',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\utils\\win32\\__init__.py',
+   'PYMODULE'),
+  ('PyInstaller.utils.win32.versioninfo',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\PyInstaller\\utils\\win32\\versioninfo.py',
+   'PYMODULE'),
+  ('__future__',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\__future__.py',
+   'PYMODULE'),
+  ('_aix_support',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_aix_support.py',
+   'PYMODULE'),
+  ('_ast_unparse',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_ast_unparse.py',
+   'PYMODULE'),
+  ('_colorize',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_colorize.py',
+   'PYMODULE'),
+  ('_compat_pickle',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_compat_pickle.py',
+   'PYMODULE'),
+  ('_distutils_hack',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_distutils_hack\\__init__.py',
+   'PYMODULE'),
+  ('_distutils_hack.override',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\_distutils_hack\\override.py',
+   'PYMODULE'),
+  ('_opcode_metadata',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_opcode_metadata.py',
+   'PYMODULE'),
+  ('_osx_support',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_osx_support.py',
+   'PYMODULE'),
+  ('_py_abc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_py_abc.py',
+   'PYMODULE'),
+  ('_py_warnings',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_py_warnings.py',
+   'PYMODULE'),
+  ('_pydatetime',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pydatetime.py',
+   'PYMODULE'),
+  ('_pydecimal',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pydecimal.py',
+   'PYMODULE'),
+  ('_pyrepl',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\__init__.py',
+   'PYMODULE'),
+  ('_pyrepl._module_completer',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\_module_completer.py',
+   'PYMODULE'),
+  ('_pyrepl._threading_handler',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\_threading_handler.py',
+   'PYMODULE'),
+  ('_pyrepl.base_eventqueue',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\base_eventqueue.py',
+   'PYMODULE'),
+  ('_pyrepl.commands',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\commands.py',
+   'PYMODULE'),
+  ('_pyrepl.completing_reader',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\completing_reader.py',
+   'PYMODULE'),
+  ('_pyrepl.console',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\console.py',
+   'PYMODULE'),
+  ('_pyrepl.fancy_termios',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\fancy_termios.py',
+   'PYMODULE'),
+  ('_pyrepl.historical_reader',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\historical_reader.py',
+   'PYMODULE'),
+  ('_pyrepl.input',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\input.py',
+   'PYMODULE'),
+  ('_pyrepl.keymap',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\keymap.py',
+   'PYMODULE'),
+  ('_pyrepl.main',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\main.py',
+   'PYMODULE'),
+  ('_pyrepl.pager',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\pager.py',
+   'PYMODULE'),
+  ('_pyrepl.reader',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\reader.py',
+   'PYMODULE'),
+  ('_pyrepl.readline',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\readline.py',
+   'PYMODULE'),
+  ('_pyrepl.simple_interact',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\simple_interact.py',
+   'PYMODULE'),
+  ('_pyrepl.terminfo',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\terminfo.py',
+   'PYMODULE'),
+  ('_pyrepl.trace',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\trace.py',
+   'PYMODULE'),
+  ('_pyrepl.types',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\types.py',
+   'PYMODULE'),
+  ('_pyrepl.unix_console',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\unix_console.py',
+   'PYMODULE'),
+  ('_pyrepl.unix_eventqueue',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\unix_eventqueue.py',
+   'PYMODULE'),
+  ('_pyrepl.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\utils.py',
+   'PYMODULE'),
+  ('_pyrepl.windows_console',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\windows_console.py',
+   'PYMODULE'),
+  ('_pyrepl.windows_eventqueue',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_pyrepl\\windows_eventqueue.py',
+   'PYMODULE'),
+  ('_sitebuiltins',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_sitebuiltins.py',
+   'PYMODULE'),
+  ('_strptime',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_strptime.py',
+   'PYMODULE'),
+  ('_threading_local',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\_threading_local.py',
+   'PYMODULE'),
+  ('altgraph',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\altgraph\\__init__.py',
+   'PYMODULE'),
+  ('altgraph.Graph',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\altgraph\\Graph.py',
+   'PYMODULE'),
+  ('altgraph.GraphUtil',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\altgraph\\GraphUtil.py',
+   'PYMODULE'),
+  ('altgraph.ObjectGraph',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\altgraph\\ObjectGraph.py',
+   'PYMODULE'),
+  ('annotationlib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\annotationlib.py',
+   'PYMODULE'),
+  ('argparse',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\argparse.py',
+   'PYMODULE'),
+  ('ast',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ast.py',
+   'PYMODULE'),
+  ('asyncio',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\__init__.py',
+   'PYMODULE'),
+  ('asyncio.base_events',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\base_events.py',
+   'PYMODULE'),
+  ('asyncio.base_futures',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\base_futures.py',
+   'PYMODULE'),
+  ('asyncio.base_subprocess',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\base_subprocess.py',
+   'PYMODULE'),
+  ('asyncio.base_tasks',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\base_tasks.py',
+   'PYMODULE'),
+  ('asyncio.constants',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\constants.py',
+   'PYMODULE'),
+  ('asyncio.coroutines',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\coroutines.py',
+   'PYMODULE'),
+  ('asyncio.events',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\events.py',
+   'PYMODULE'),
+  ('asyncio.exceptions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\exceptions.py',
+   'PYMODULE'),
+  ('asyncio.format_helpers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\format_helpers.py',
+   'PYMODULE'),
+  ('asyncio.futures',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\futures.py',
+   'PYMODULE'),
+  ('asyncio.graph',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\graph.py',
+   'PYMODULE'),
+  ('asyncio.locks',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\locks.py',
+   'PYMODULE'),
+  ('asyncio.log',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\log.py',
+   'PYMODULE'),
+  ('asyncio.mixins',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\mixins.py',
+   'PYMODULE'),
+  ('asyncio.proactor_events',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\proactor_events.py',
+   'PYMODULE'),
+  ('asyncio.protocols',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\protocols.py',
+   'PYMODULE'),
+  ('asyncio.queues',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\queues.py',
+   'PYMODULE'),
+  ('asyncio.runners',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\runners.py',
+   'PYMODULE'),
+  ('asyncio.selector_events',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\selector_events.py',
+   'PYMODULE'),
+  ('asyncio.sslproto',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\sslproto.py',
+   'PYMODULE'),
+  ('asyncio.staggered',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\staggered.py',
+   'PYMODULE'),
+  ('asyncio.streams',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\streams.py',
+   'PYMODULE'),
+  ('asyncio.subprocess',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\subprocess.py',
+   'PYMODULE'),
+  ('asyncio.taskgroups',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\taskgroups.py',
+   'PYMODULE'),
+  ('asyncio.tasks',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\tasks.py',
+   'PYMODULE'),
+  ('asyncio.threads',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\threads.py',
+   'PYMODULE'),
+  ('asyncio.timeouts',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\timeouts.py',
+   'PYMODULE'),
+  ('asyncio.transports',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\transports.py',
+   'PYMODULE'),
+  ('asyncio.trsock',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\trsock.py',
+   'PYMODULE'),
+  ('asyncio.unix_events',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\unix_events.py',
+   'PYMODULE'),
+  ('asyncio.windows_events',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\windows_events.py',
+   'PYMODULE'),
+  ('asyncio.windows_utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\windows_utils.py',
+   'PYMODULE'),
+  ('baixa_xml',
+   'C:\\Users\\Felipe '
+   'Romero\\Documents\\projetoContabil\\baixa_xml\\__init__.py',
+   'PYMODULE'),
+  ('baixa_xml.certificado',
+   'C:\\Users\\Felipe '
+   'Romero\\Documents\\projetoContabil\\baixa_xml\\certificado.py',
+   'PYMODULE'),
+  ('baixa_xml.dialogos',
+   'C:\\Users\\Felipe '
+   'Romero\\Documents\\projetoContabil\\baixa_xml\\dialogos.py',
+   'PYMODULE'),
+  ('baixa_xml.downloader',
+   'C:\\Users\\Felipe '
+   'Romero\\Documents\\projetoContabil\\baixa_xml\\downloader.py',
+   'PYMODULE'),
+  ('baixa_xml.manifestacao',
+   'C:\\Users\\Felipe '
+   'Romero\\Documents\\projetoContabil\\baixa_xml\\manifestacao.py',
+   'PYMODULE'),
+  ('baixa_xml.sefaz',
+   'C:\\Users\\Felipe Romero\\Documents\\projetoContabil\\baixa_xml\\sefaz.py',
+   'PYMODULE'),
+  ('baixa_xml.storage',
+   'C:\\Users\\Felipe '
+   'Romero\\Documents\\projetoContabil\\baixa_xml\\storage.py',
+   'PYMODULE'),
+  ('baixa_xml.tema',
+   'C:\\Users\\Felipe Romero\\Documents\\projetoContabil\\baixa_xml\\tema.py',
+   'PYMODULE'),
+  ('baixa_xml.ui',
+   'C:\\Users\\Felipe Romero\\Documents\\projetoContabil\\baixa_xml\\ui.py',
+   'PYMODULE'),
+  ('baixa_xml.windows_store',
+   'C:\\Users\\Felipe '
+   'Romero\\Documents\\projetoContabil\\baixa_xml\\windows_store.py',
+   'PYMODULE'),
+  ('base64',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\base64.py',
+   'PYMODULE'),
+  ('bcrypt',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\bcrypt\\__init__.py',
+   'PYMODULE'),
+  ('bdb',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\bdb.py',
+   'PYMODULE'),
+  ('bisect',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\bisect.py',
+   'PYMODULE'),
+  ('bz2',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\bz2.py',
+   'PYMODULE'),
+  ('calendar',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\calendar.py',
+   'PYMODULE'),
+  ('certifi',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\certifi\\__init__.py',
+   'PYMODULE'),
+  ('certifi.core',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\certifi\\core.py',
+   'PYMODULE'),
+  ('cffi',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\__init__.py',
+   'PYMODULE'),
+  ('cffi._imp_emulation',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\_imp_emulation.py',
+   'PYMODULE'),
+  ('cffi._shimmed_dist_utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\_shimmed_dist_utils.py',
+   'PYMODULE'),
+  ('cffi.api',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\api.py',
+   'PYMODULE'),
+  ('cffi.cffi_opcode',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\cffi_opcode.py',
+   'PYMODULE'),
+  ('cffi.commontypes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\commontypes.py',
+   'PYMODULE'),
+  ('cffi.cparser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\cparser.py',
+   'PYMODULE'),
+  ('cffi.error',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\error.py',
+   'PYMODULE'),
+  ('cffi.ffiplatform',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\ffiplatform.py',
+   'PYMODULE'),
+  ('cffi.lock',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\lock.py',
+   'PYMODULE'),
+  ('cffi.model',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\model.py',
+   'PYMODULE'),
+  ('cffi.pkgconfig',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\pkgconfig.py',
+   'PYMODULE'),
+  ('cffi.recompiler',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\recompiler.py',
+   'PYMODULE'),
+  ('cffi.vengine_cpy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\vengine_cpy.py',
+   'PYMODULE'),
+  ('cffi.vengine_gen',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\vengine_gen.py',
+   'PYMODULE'),
+  ('cffi.verifier',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cffi\\verifier.py',
+   'PYMODULE'),
+  ('charset_normalizer',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\charset_normalizer\\__init__.py',
+   'PYMODULE'),
+  ('charset_normalizer.api',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\charset_normalizer\\api.py',
+   'PYMODULE'),
+  ('charset_normalizer.constant',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\charset_normalizer\\constant.py',
+   'PYMODULE'),
+  ('charset_normalizer.legacy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\charset_normalizer\\legacy.py',
+   'PYMODULE'),
+  ('charset_normalizer.models',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\charset_normalizer\\models.py',
+   'PYMODULE'),
+  ('charset_normalizer.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\charset_normalizer\\utils.py',
+   'PYMODULE'),
+  ('charset_normalizer.version',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\charset_normalizer\\version.py',
+   'PYMODULE'),
+  ('cmd',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\cmd.py',
+   'PYMODULE'),
+  ('code',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\code.py',
+   'PYMODULE'),
+  ('codeop',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\codeop.py',
+   'PYMODULE'),
+  ('colorsys',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\colorsys.py',
+   'PYMODULE'),
+  ('compression',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\compression\\__init__.py',
+   'PYMODULE'),
+  ('compression._common',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\compression\\_common\\__init__.py',
+   'PYMODULE'),
+  ('compression._common._streams',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\compression\\_common\\_streams.py',
+   'PYMODULE'),
+  ('compression.zstd',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\compression\\zstd\\__init__.py',
+   'PYMODULE'),
+  ('compression.zstd._zstdfile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\compression\\zstd\\_zstdfile.py',
+   'PYMODULE'),
+  ('concurrent',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\__init__.py',
+   'PYMODULE'),
+  ('concurrent.futures',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\futures\\__init__.py',
+   'PYMODULE'),
+  ('concurrent.futures._base',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\futures\\_base.py',
+   'PYMODULE'),
+  ('concurrent.futures.interpreter',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\futures\\interpreter.py',
+   'PYMODULE'),
+  ('concurrent.futures.process',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\futures\\process.py',
+   'PYMODULE'),
+  ('concurrent.futures.thread',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\futures\\thread.py',
+   'PYMODULE'),
+  ('concurrent.interpreters',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\interpreters\\__init__.py',
+   'PYMODULE'),
+  ('concurrent.interpreters._crossinterp',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\interpreters\\_crossinterp.py',
+   'PYMODULE'),
+  ('concurrent.interpreters._queues',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\interpreters\\_queues.py',
+   'PYMODULE'),
+  ('configparser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\configparser.py',
+   'PYMODULE'),
+  ('contextlib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\contextlib.py',
+   'PYMODULE'),
+  ('contextvars',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\contextvars.py',
+   'PYMODULE'),
+  ('copy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\copy.py',
+   'PYMODULE'),
+  ('cryptography',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.__about__',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\__about__.py',
+   'PYMODULE'),
+  ('cryptography.exceptions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\exceptions.py',
+   'PYMODULE'),
+  ('cryptography.hazmat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat._oid',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\_oid.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.backends',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\backends\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.backends.openssl',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\backends\\openssl\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.backends.openssl.backend',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\backends\\openssl\\backend.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.bindings',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\bindings\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.bindings.openssl',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\bindings\\openssl\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.bindings.openssl._conditional',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\bindings\\openssl\\_conditional.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.bindings.openssl.binding',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\bindings\\openssl\\binding.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.decrepit',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\decrepit\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.decrepit.ciphers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\decrepit\\ciphers\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.decrepit.ciphers.algorithms',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\decrepit\\ciphers\\algorithms.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.decrepit.ciphers.modes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\decrepit\\ciphers\\modes.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives._asymmetric',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\_asymmetric.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives._cipheralgorithm',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\_cipheralgorithm.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives._modes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\_modes.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives._serialization',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\_serialization.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.dh',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\dh.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.dsa',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\dsa.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.ec',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\ec.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.ed25519',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\ed25519.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.ed448',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\ed448.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.mldsa',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\mldsa.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.mlkem',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\mlkem.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.padding',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\padding.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.rsa',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\rsa.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.types',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\types.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\utils.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.x25519',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\x25519.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.asymmetric.x448',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\asymmetric\\x448.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.ciphers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\ciphers\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.ciphers.algorithms',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\ciphers\\algorithms.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.ciphers.base',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\ciphers\\base.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.ciphers.modes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\ciphers\\modes.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.constant_time',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\constant_time.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.hashes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\hashes.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.serialization',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\serialization\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.serialization.base',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\serialization\\base.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.serialization.pkcs12',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\serialization\\pkcs12.py',
+   'PYMODULE'),
+  ('cryptography.hazmat.primitives.serialization.ssh',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\hazmat\\primitives\\serialization\\ssh.py',
+   'PYMODULE'),
+  ('cryptography.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\utils.py',
+   'PYMODULE'),
+  ('cryptography.x509',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\x509\\__init__.py',
+   'PYMODULE'),
+  ('cryptography.x509.base',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\x509\\base.py',
+   'PYMODULE'),
+  ('cryptography.x509.certificate_transparency',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\x509\\certificate_transparency.py',
+   'PYMODULE'),
+  ('cryptography.x509.extensions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\x509\\extensions.py',
+   'PYMODULE'),
+  ('cryptography.x509.general_name',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\x509\\general_name.py',
+   'PYMODULE'),
+  ('cryptography.x509.name',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\x509\\name.py',
+   'PYMODULE'),
+  ('cryptography.x509.oid',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\x509\\oid.py',
+   'PYMODULE'),
+  ('cryptography.x509.verification',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\cryptography\\x509\\verification.py',
+   'PYMODULE'),
+  ('csv',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\csv.py',
+   'PYMODULE'),
+  ('ctypes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\__init__.py',
+   'PYMODULE'),
+  ('ctypes._aix',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\_aix.py',
+   'PYMODULE'),
+  ('ctypes._endian',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\_endian.py',
+   'PYMODULE'),
+  ('ctypes._layout',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\_layout.py',
+   'PYMODULE'),
+  ('ctypes.macholib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\macholib\\__init__.py',
+   'PYMODULE'),
+  ('ctypes.macholib.dyld',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\macholib\\dyld.py',
+   'PYMODULE'),
+  ('ctypes.macholib.dylib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\macholib\\dylib.py',
+   'PYMODULE'),
+  ('ctypes.macholib.framework',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\macholib\\framework.py',
+   'PYMODULE'),
+  ('ctypes.util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\util.py',
+   'PYMODULE'),
+  ('ctypes.wintypes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ctypes\\wintypes.py',
+   'PYMODULE'),
+  ('dataclasses',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\dataclasses.py',
+   'PYMODULE'),
+  ('datetime',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\datetime.py',
+   'PYMODULE'),
+  ('decimal',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\decimal.py',
+   'PYMODULE'),
+  ('difflib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\difflib.py',
+   'PYMODULE'),
+  ('dis',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\dis.py',
+   'PYMODULE'),
+  ('doctest',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\doctest.py',
+   'PYMODULE'),
+  ('email',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\__init__.py',
+   'PYMODULE'),
+  ('email._encoded_words',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\_encoded_words.py',
+   'PYMODULE'),
+  ('email._header_value_parser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\_header_value_parser.py',
+   'PYMODULE'),
+  ('email._parseaddr',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\_parseaddr.py',
+   'PYMODULE'),
+  ('email._policybase',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\_policybase.py',
+   'PYMODULE'),
+  ('email.base64mime',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\base64mime.py',
+   'PYMODULE'),
+  ('email.charset',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\charset.py',
+   'PYMODULE'),
+  ('email.contentmanager',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\contentmanager.py',
+   'PYMODULE'),
+  ('email.encoders',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\encoders.py',
+   'PYMODULE'),
+  ('email.errors',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\errors.py',
+   'PYMODULE'),
+  ('email.feedparser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\feedparser.py',
+   'PYMODULE'),
+  ('email.generator',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\generator.py',
+   'PYMODULE'),
+  ('email.header',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\header.py',
+   'PYMODULE'),
+  ('email.headerregistry',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\headerregistry.py',
+   'PYMODULE'),
+  ('email.iterators',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\iterators.py',
+   'PYMODULE'),
+  ('email.message',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\message.py',
+   'PYMODULE'),
+  ('email.parser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\parser.py',
+   'PYMODULE'),
+  ('email.policy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\policy.py',
+   'PYMODULE'),
+  ('email.quoprimime',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\quoprimime.py',
+   'PYMODULE'),
+  ('email.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\email\\utils.py',
+   'PYMODULE'),
+  ('fnmatch',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\fnmatch.py',
+   'PYMODULE'),
+  ('fractions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\fractions.py',
+   'PYMODULE'),
+  ('ftplib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ftplib.py',
+   'PYMODULE'),
+  ('getopt',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\getopt.py',
+   'PYMODULE'),
+  ('gettext',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\gettext.py',
+   'PYMODULE'),
+  ('glob',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\glob.py',
+   'PYMODULE'),
+  ('gzip',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\gzip.py',
+   'PYMODULE'),
+  ('hashlib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\hashlib.py',
+   'PYMODULE'),
+  ('hmac',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\hmac.py',
+   'PYMODULE'),
+  ('html',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\html\\__init__.py',
+   'PYMODULE'),
+  ('html.entities',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\html\\entities.py',
+   'PYMODULE'),
+  ('http',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\__init__.py',
+   'PYMODULE'),
+  ('http.client',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py',
+   'PYMODULE'),
+  ('http.cookiejar',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\cookiejar.py',
+   'PYMODULE'),
+  ('http.cookies',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\cookies.py',
+   'PYMODULE'),
+  ('http.server',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\server.py',
+   'PYMODULE'),
+  ('idna',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\idna\\__init__.py',
+   'PYMODULE'),
+  ('idna.core',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\idna\\core.py',
+   'PYMODULE'),
+  ('idna.idnadata',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\idna\\idnadata.py',
+   'PYMODULE'),
+  ('idna.intranges',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\idna\\intranges.py',
+   'PYMODULE'),
+  ('idna.package_data',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\idna\\package_data.py',
+   'PYMODULE'),
+  ('idna.uts46data',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\idna\\uts46data.py',
+   'PYMODULE'),
+  ('importlib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\__init__.py',
+   'PYMODULE'),
+  ('importlib._abc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\_abc.py',
+   'PYMODULE'),
+  ('importlib._bootstrap',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\_bootstrap.py',
+   'PYMODULE'),
+  ('importlib._bootstrap_external',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\_bootstrap_external.py',
+   'PYMODULE'),
+  ('importlib.abc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\abc.py',
+   'PYMODULE'),
+  ('importlib.machinery',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\machinery.py',
+   'PYMODULE'),
+  ('importlib.metadata',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\metadata\\__init__.py',
+   'PYMODULE'),
+  ('importlib.metadata._adapters',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\metadata\\_adapters.py',
+   'PYMODULE'),
+  ('importlib.metadata._collections',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\metadata\\_collections.py',
+   'PYMODULE'),
+  ('importlib.metadata._functools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\metadata\\_functools.py',
+   'PYMODULE'),
+  ('importlib.metadata._itertools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\metadata\\_itertools.py',
+   'PYMODULE'),
+  ('importlib.metadata._meta',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\metadata\\_meta.py',
+   'PYMODULE'),
+  ('importlib.metadata._text',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\metadata\\_text.py',
+   'PYMODULE'),
+  ('importlib.readers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\readers.py',
+   'PYMODULE'),
+  ('importlib.resources',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\resources\\__init__.py',
+   'PYMODULE'),
+  ('importlib.resources._adapters',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\resources\\_adapters.py',
+   'PYMODULE'),
+  ('importlib.resources._common',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\resources\\_common.py',
+   'PYMODULE'),
+  ('importlib.resources._functional',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\resources\\_functional.py',
+   'PYMODULE'),
+  ('importlib.resources._itertools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\resources\\_itertools.py',
+   'PYMODULE'),
+  ('importlib.resources.abc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\resources\\abc.py',
+   'PYMODULE'),
+  ('importlib.resources.readers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\resources\\readers.py',
+   'PYMODULE'),
+  ('importlib.util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\importlib\\util.py',
+   'PYMODULE'),
+  ('inspect',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\inspect.py',
+   'PYMODULE'),
+  ('ipaddress',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ipaddress.py',
+   'PYMODULE'),
+  ('json',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\json\\__init__.py',
+   'PYMODULE'),
+  ('json.decoder',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\json\\decoder.py',
+   'PYMODULE'),
+  ('json.encoder',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\json\\encoder.py',
+   'PYMODULE'),
+  ('json.scanner',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\json\\scanner.py',
+   'PYMODULE'),
+  ('logging',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\logging\\__init__.py',
+   'PYMODULE'),
+  ('lxml',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\__init__.py',
+   'PYMODULE'),
+  ('lxml.ElementInclude',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\ElementInclude.py',
+   'PYMODULE'),
+  ('lxml.cssselect',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\cssselect.py',
+   'PYMODULE'),
+  ('lxml.doctestcompare',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\doctestcompare.py',
+   'PYMODULE'),
+  ('lxml.html',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\__init__.py',
+   'PYMODULE'),
+  ('lxml.html.ElementSoup',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\ElementSoup.py',
+   'PYMODULE'),
+  ('lxml.html._diffcommand',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\_diffcommand.py',
+   'PYMODULE'),
+  ('lxml.html._html5builder',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\_html5builder.py',
+   'PYMODULE'),
+  ('lxml.html._setmixin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\_setmixin.py',
+   'PYMODULE'),
+  ('lxml.html.builder',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\builder.py',
+   'PYMODULE'),
+  ('lxml.html.clean',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\clean.py',
+   'PYMODULE'),
+  ('lxml.html.defs',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\defs.py',
+   'PYMODULE'),
+  ('lxml.html.formfill',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\formfill.py',
+   'PYMODULE'),
+  ('lxml.html.html5parser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\html5parser.py',
+   'PYMODULE'),
+  ('lxml.html.soupparser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\soupparser.py',
+   'PYMODULE'),
+  ('lxml.html.usedoctest',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\html\\usedoctest.py',
+   'PYMODULE'),
+  ('lxml.includes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\includes\\__init__.py',
+   'PYMODULE'),
+  ('lxml.includes.extlibs',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\includes\\extlibs\\__init__.py',
+   'PYMODULE'),
+  ('lxml.includes.libexslt',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\includes\\libexslt\\__init__.py',
+   'PYMODULE'),
+  ('lxml.includes.libxml',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\includes\\libxml\\__init__.py',
+   'PYMODULE'),
+  ('lxml.includes.libxslt',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\includes\\libxslt\\__init__.py',
+   'PYMODULE'),
+  ('lxml.isoschematron',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\isoschematron\\__init__.py',
+   'PYMODULE'),
+  ('lxml.pyclasslookup',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\pyclasslookup.py',
+   'PYMODULE'),
+  ('lxml.usedoctest',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\lxml\\usedoctest.py',
+   'PYMODULE'),
+  ('lzma',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\lzma.py',
+   'PYMODULE'),
+  ('mimetypes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\mimetypes.py',
+   'PYMODULE'),
+  ('multiprocessing',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\__init__.py',
+   'PYMODULE'),
+  ('multiprocessing.connection',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\connection.py',
+   'PYMODULE'),
+  ('multiprocessing.context',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\context.py',
+   'PYMODULE'),
+  ('multiprocessing.dummy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\dummy\\__init__.py',
+   'PYMODULE'),
+  ('multiprocessing.dummy.connection',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\dummy\\connection.py',
+   'PYMODULE'),
+  ('multiprocessing.forkserver',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\forkserver.py',
+   'PYMODULE'),
+  ('multiprocessing.heap',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\heap.py',
+   'PYMODULE'),
+  ('multiprocessing.managers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\managers.py',
+   'PYMODULE'),
+  ('multiprocessing.pool',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\pool.py',
+   'PYMODULE'),
+  ('multiprocessing.popen_fork',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\popen_fork.py',
+   'PYMODULE'),
+  ('multiprocessing.popen_forkserver',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\popen_forkserver.py',
+   'PYMODULE'),
+  ('multiprocessing.popen_spawn_posix',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\popen_spawn_posix.py',
+   'PYMODULE'),
+  ('multiprocessing.popen_spawn_win32',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\popen_spawn_win32.py',
+   'PYMODULE'),
+  ('multiprocessing.process',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\process.py',
+   'PYMODULE'),
+  ('multiprocessing.queues',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\queues.py',
+   'PYMODULE'),
+  ('multiprocessing.reduction',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\reduction.py',
+   'PYMODULE'),
+  ('multiprocessing.resource_sharer',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\resource_sharer.py',
+   'PYMODULE'),
+  ('multiprocessing.resource_tracker',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\resource_tracker.py',
+   'PYMODULE'),
+  ('multiprocessing.shared_memory',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\shared_memory.py',
+   'PYMODULE'),
+  ('multiprocessing.sharedctypes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\sharedctypes.py',
+   'PYMODULE'),
+  ('multiprocessing.spawn',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\spawn.py',
+   'PYMODULE'),
+  ('multiprocessing.synchronize',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\synchronize.py',
+   'PYMODULE'),
+  ('multiprocessing.util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\multiprocessing\\util.py',
+   'PYMODULE'),
+  ('netrc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\netrc.py',
+   'PYMODULE'),
+  ('numbers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\numbers.py',
+   'PYMODULE'),
+  ('opcode',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\opcode.py',
+   'PYMODULE'),
+  ('optparse',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\optparse.py',
+   'PYMODULE'),
+  ('ordlookup',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ordlookup\\__init__.py',
+   'PYMODULE'),
+  ('ordlookup.oleaut32',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ordlookup\\oleaut32.py',
+   'PYMODULE'),
+  ('ordlookup.ws2_32',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ordlookup\\ws2_32.py',
+   'PYMODULE'),
+  ('ordlookup.wsock32',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ordlookup\\wsock32.py',
+   'PYMODULE'),
+  ('packaging',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\__init__.py',
+   'PYMODULE'),
+  ('packaging._elffile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\_elffile.py',
+   'PYMODULE'),
+  ('packaging._manylinux',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\_manylinux.py',
+   'PYMODULE'),
+  ('packaging._musllinux',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\_musllinux.py',
+   'PYMODULE'),
+  ('packaging._parser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\_parser.py',
+   'PYMODULE'),
+  ('packaging._ranges',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\_ranges.py',
+   'PYMODULE'),
+  ('packaging._tokenizer',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\_tokenizer.py',
+   'PYMODULE'),
+  ('packaging.licenses',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\licenses\\__init__.py',
+   'PYMODULE'),
+  ('packaging.licenses._spdx',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\licenses\\_spdx.py',
+   'PYMODULE'),
+  ('packaging.markers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\markers.py',
+   'PYMODULE'),
+  ('packaging.ranges',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\ranges.py',
+   'PYMODULE'),
+  ('packaging.requirements',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\requirements.py',
+   'PYMODULE'),
+  ('packaging.specifiers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\specifiers.py',
+   'PYMODULE'),
+  ('packaging.tags',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\tags.py',
+   'PYMODULE'),
+  ('packaging.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\utils.py',
+   'PYMODULE'),
+  ('packaging.version',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\packaging\\version.py',
+   'PYMODULE'),
+  ('pathlib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pathlib\\__init__.py',
+   'PYMODULE'),
+  ('pathlib._os',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pathlib\\_os.py',
+   'PYMODULE'),
+  ('pdb',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pdb.py',
+   'PYMODULE'),
+  ('pefile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pefile.py',
+   'PYMODULE'),
+  ('pickle',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pickle.py',
+   'PYMODULE'),
+  ('pkgutil',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pkgutil.py',
+   'PYMODULE'),
+  ('platform',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\platform.py',
+   'PYMODULE'),
+  ('pprint',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pprint.py',
+   'PYMODULE'),
+  ('py_compile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\py_compile.py',
+   'PYMODULE'),
+  ('pycparser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pycparser\\__init__.py',
+   'PYMODULE'),
+  ('pycparser.ast_transforms',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pycparser\\ast_transforms.py',
+   'PYMODULE'),
+  ('pycparser.c_ast',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pycparser\\c_ast.py',
+   'PYMODULE'),
+  ('pycparser.c_lexer',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pycparser\\c_lexer.py',
+   'PYMODULE'),
+  ('pycparser.c_parser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\pycparser\\c_parser.py',
+   'PYMODULE'),
+  ('pydoc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pydoc.py',
+   'PYMODULE'),
+  ('pydoc_data',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pydoc_data\\__init__.py',
+   'PYMODULE'),
+  ('pydoc_data.module_docs',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pydoc_data\\module_docs.py',
+   'PYMODULE'),
+  ('pydoc_data.topics',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\pydoc_data\\topics.py',
+   'PYMODULE'),
+  ('queue',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\queue.py',
+   'PYMODULE'),
+  ('quopri',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\quopri.py',
+   'PYMODULE'),
+  ('random',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\random.py',
+   'PYMODULE'),
+  ('requests',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\__init__.py',
+   'PYMODULE'),
+  ('requests.__version__',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\__version__.py',
+   'PYMODULE'),
+  ('requests._internal_utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\_internal_utils.py',
+   'PYMODULE'),
+  ('requests._types',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\_types.py',
+   'PYMODULE'),
+  ('requests.adapters',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\adapters.py',
+   'PYMODULE'),
+  ('requests.api',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\api.py',
+   'PYMODULE'),
+  ('requests.auth',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\auth.py',
+   'PYMODULE'),
+  ('requests.certs',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\certs.py',
+   'PYMODULE'),
+  ('requests.compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\compat.py',
+   'PYMODULE'),
+  ('requests.cookies',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\cookies.py',
+   'PYMODULE'),
+  ('requests.exceptions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\exceptions.py',
+   'PYMODULE'),
+  ('requests.hooks',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\hooks.py',
+   'PYMODULE'),
+  ('requests.models',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\models.py',
+   'PYMODULE'),
+  ('requests.packages',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\packages.py',
+   'PYMODULE'),
+  ('requests.sessions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\sessions.py',
+   'PYMODULE'),
+  ('requests.status_codes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\status_codes.py',
+   'PYMODULE'),
+  ('requests.structures',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\structures.py',
+   'PYMODULE'),
+  ('requests.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests\\utils.py',
+   'PYMODULE'),
+  ('requests_pkcs12',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\requests_pkcs12.py',
+   'PYMODULE'),
+  ('rlcompleter',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\rlcompleter.py',
+   'PYMODULE'),
+  ('runpy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\runpy.py',
+   'PYMODULE'),
+  ('secrets',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\secrets.py',
+   'PYMODULE'),
+  ('selectors',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\selectors.py',
+   'PYMODULE'),
+  ('setuptools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._core_metadata',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_core_metadata.py',
+   'PYMODULE'),
+  ('setuptools._discovery',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_discovery.py',
+   'PYMODULE'),
+  ('setuptools._distutils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._distutils._dataclass',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\_dataclass.py',
+   'PYMODULE'),
+  ('setuptools._distutils._log',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\_log.py',
+   'PYMODULE'),
+  ('setuptools._distutils._modified',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\_modified.py',
+   'PYMODULE'),
+  ('setuptools._distutils._msvccompiler',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\_msvccompiler.py',
+   'PYMODULE'),
+  ('setuptools._distutils.archive_util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\archive_util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.ccompiler',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\ccompiler.py',
+   'PYMODULE'),
+  ('setuptools._distutils.cmd',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\cmd.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\command\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command.bdist',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\command\\bdist.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command.build',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\command\\build.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command.build_ext',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\command\\build_ext.py',
+   'PYMODULE'),
+  ('setuptools._distutils.command.sdist',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\command\\sdist.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compat\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compat.numpy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compat\\numpy.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compat.py310',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compat\\py310.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers', '-', 'PYMODULE'),
+  ('setuptools._distutils.compilers.C', '-', 'PYMODULE'),
+  ('setuptools._distutils.compilers.C.base',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\base.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.cygwin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\cygwin.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.errors',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\errors.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.msvc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\msvc.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.unix',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\unix.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.C.zos',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\zos.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers._modified',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\_modified.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers._util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\_util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.errors',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\errors.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.logging',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\logging.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.platform', '-', 'PYMODULE'),
+  ('setuptools._distutils.compilers.platform.detect',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\platform\\detect.py',
+   'PYMODULE'),
+  ('setuptools._distutils.compilers.platform.macos',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\platform\\macos.py',
+   'PYMODULE'),
+  ('setuptools._distutils.core',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\core.py',
+   'PYMODULE'),
+  ('setuptools._distutils.debug',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\debug.py',
+   'PYMODULE'),
+  ('setuptools._distutils.dir_util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\dir_util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.dist',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\dist.py',
+   'PYMODULE'),
+  ('setuptools._distutils.errors',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\errors.py',
+   'PYMODULE'),
+  ('setuptools._distutils.extension',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\extension.py',
+   'PYMODULE'),
+  ('setuptools._distutils.fancy_getopt',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\fancy_getopt.py',
+   'PYMODULE'),
+  ('setuptools._distutils.file_util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\file_util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.filelist',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\filelist.py',
+   'PYMODULE'),
+  ('setuptools._distutils.log',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\log.py',
+   'PYMODULE'),
+  ('setuptools._distutils.spawn',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\spawn.py',
+   'PYMODULE'),
+  ('setuptools._distutils.sysconfig',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\sysconfig.py',
+   'PYMODULE'),
+  ('setuptools._distutils.text_file',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\text_file.py',
+   'PYMODULE'),
+  ('setuptools._distutils.util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\util.py',
+   'PYMODULE'),
+  ('setuptools._distutils.version',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\version.py',
+   'PYMODULE'),
+  ('setuptools._distutils.versionpredicate',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_distutils\\versionpredicate.py',
+   'PYMODULE'),
+  ('setuptools._entry_points',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_entry_points.py',
+   'PYMODULE'),
+  ('setuptools._imp',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_imp.py',
+   'PYMODULE'),
+  ('setuptools._importlib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_importlib.py',
+   'PYMODULE'),
+  ('setuptools._itertools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_itertools.py',
+   'PYMODULE'),
+  ('setuptools._normalization',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_normalization.py',
+   'PYMODULE'),
+  ('setuptools._path',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_path.py',
+   'PYMODULE'),
+  ('setuptools._reqs',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_reqs.py',
+   'PYMODULE'),
+  ('setuptools._shutil',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_shutil.py',
+   'PYMODULE'),
+  ('setuptools._static',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_static.py',
+   'PYMODULE'),
+  ('setuptools._vendor', '-', 'PYMODULE'),
+  ('setuptools._vendor.backports',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\backports\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.backports.tarfile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\backports\\tarfile\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.backports.tarfile.compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\backports\\tarfile\\compat\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.backports.tarfile.compat.py38',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\backports\\tarfile\\compat\\py38.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._adapters',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\_adapters.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._collections',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\_collections.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\_compat.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._functools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\_functools.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._itertools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\_itertools.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._meta',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\_meta.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._text',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\_text.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata._typing',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\_typing.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata.compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\compat\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata.compat.py311',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\compat\\py311.py',
+   'PYMODULE'),
+  ('setuptools._vendor.importlib_metadata.compat.py39',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\compat\\py39.py',
+   'PYMODULE'),
+  ('setuptools._vendor.jaraco', '-', 'PYMODULE'),
+  ('setuptools._vendor.jaraco.context',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\context\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.jaraco.functools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\functools\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.jaraco.text',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\text\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.more_itertools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\more_itertools\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.more_itertools.more',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\more_itertools\\more.py',
+   'PYMODULE'),
+  ('setuptools._vendor.more_itertools.recipes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\more_itertools\\recipes.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._elffile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\_elffile.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._manylinux',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\_manylinux.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._musllinux',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\_musllinux.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._parser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\_parser.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._ranges',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\_ranges.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging._tokenizer',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\_tokenizer.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.markers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\markers.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.ranges',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\ranges.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.requirements',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\requirements.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.specifiers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\specifiers.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.tags',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\tags.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\utils.py',
+   'PYMODULE'),
+  ('setuptools._vendor.packaging.version',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\version.py',
+   'PYMODULE'),
+  ('setuptools._vendor.tomli',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\tomli\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.tomli._parser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\tomli\\_parser.py',
+   'PYMODULE'),
+  ('setuptools._vendor.tomli._re',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\tomli\\_re.py',
+   'PYMODULE'),
+  ('setuptools._vendor.tomli._types',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\tomli\\_types.py',
+   'PYMODULE'),
+  ('setuptools._vendor.wheel',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.wheel.macosx_libfile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\macosx_libfile.py',
+   'PYMODULE'),
+  ('setuptools._vendor.wheel.wheelfile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\wheelfile.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp._functools',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\_functools.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\compat\\__init__.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.compat.overlay',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\compat\\overlay.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.compat.py310',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\compat\\py310.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.compat.py313',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\compat\\py313.py',
+   'PYMODULE'),
+  ('setuptools._vendor.zipp.glob',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\glob.py',
+   'PYMODULE'),
+  ('setuptools.archive_util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\archive_util.py',
+   'PYMODULE'),
+  ('setuptools.command',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\command\\__init__.py',
+   'PYMODULE'),
+  ('setuptools.command._requirestxt',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\command\\_requirestxt.py',
+   'PYMODULE'),
+  ('setuptools.command.bdist_egg',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\command\\bdist_egg.py',
+   'PYMODULE'),
+  ('setuptools.command.bdist_wheel',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\command\\bdist_wheel.py',
+   'PYMODULE'),
+  ('setuptools.command.build',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\command\\build.py',
+   'PYMODULE'),
+  ('setuptools.command.egg_info',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\command\\egg_info.py',
+   'PYMODULE'),
+  ('setuptools.command.sdist',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\command\\sdist.py',
+   'PYMODULE'),
+  ('setuptools.command.setopt',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\command\\setopt.py',
+   'PYMODULE'),
+  ('setuptools.compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\compat\\__init__.py',
+   'PYMODULE'),
+  ('setuptools.compat.py310',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\compat\\py310.py',
+   'PYMODULE'),
+  ('setuptools.compat.py311',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\compat\\py311.py',
+   'PYMODULE'),
+  ('setuptools.compat.py39',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\compat\\py39.py',
+   'PYMODULE'),
+  ('setuptools.config',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\__init__.py',
+   'PYMODULE'),
+  ('setuptools.config._apply_pyprojecttoml',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\_apply_pyprojecttoml.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\_validate_pyproject\\__init__.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.error_reporting',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\_validate_pyproject\\error_reporting.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.extra_validations',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\_validate_pyproject\\extra_validations.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.fastjsonschema_exceptions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\_validate_pyproject\\fastjsonschema_exceptions.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.fastjsonschema_validations',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\_validate_pyproject\\fastjsonschema_validations.py',
+   'PYMODULE'),
+  ('setuptools.config._validate_pyproject.formats',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\_validate_pyproject\\formats.py',
+   'PYMODULE'),
+  ('setuptools.config.expand',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\expand.py',
+   'PYMODULE'),
+  ('setuptools.config.pyprojecttoml',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\pyprojecttoml.py',
+   'PYMODULE'),
+  ('setuptools.config.setupcfg',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\config\\setupcfg.py',
+   'PYMODULE'),
+  ('setuptools.depends',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\depends.py',
+   'PYMODULE'),
+  ('setuptools.discovery',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\discovery.py',
+   'PYMODULE'),
+  ('setuptools.dist',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\dist.py',
+   'PYMODULE'),
+  ('setuptools.errors',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\errors.py',
+   'PYMODULE'),
+  ('setuptools.extension',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\extension.py',
+   'PYMODULE'),
+  ('setuptools.glob',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\glob.py',
+   'PYMODULE'),
+  ('setuptools.installer',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\installer.py',
+   'PYMODULE'),
+  ('setuptools.logging',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\logging.py',
+   'PYMODULE'),
+  ('setuptools.monkey',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\monkey.py',
+   'PYMODULE'),
+  ('setuptools.msvc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\msvc.py',
+   'PYMODULE'),
+  ('setuptools.unicode_utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\unicode_utils.py',
+   'PYMODULE'),
+  ('setuptools.version',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\version.py',
+   'PYMODULE'),
+  ('setuptools.warnings',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\warnings.py',
+   'PYMODULE'),
+  ('setuptools.wheel',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\wheel.py',
+   'PYMODULE'),
+  ('setuptools.windows_support',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\setuptools\\windows_support.py',
+   'PYMODULE'),
+  ('shlex',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\shlex.py',
+   'PYMODULE'),
+  ('shutil',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\shutil.py',
+   'PYMODULE'),
+  ('signal',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\signal.py',
+   'PYMODULE'),
+  ('site',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site.py',
+   'PYMODULE'),
+  ('socket',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\socket.py',
+   'PYMODULE'),
+  ('socketserver',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\socketserver.py',
+   'PYMODULE'),
+  ('ssl',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ssl.py',
+   'PYMODULE'),
+  ('statistics',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\statistics.py',
+   'PYMODULE'),
+  ('string',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\string\\__init__.py',
+   'PYMODULE'),
+  ('stringprep',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\stringprep.py',
+   'PYMODULE'),
+  ('subprocess',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\subprocess.py',
+   'PYMODULE'),
+  ('sysconfig',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\sysconfig\\__init__.py',
+   'PYMODULE'),
+  ('tarfile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tarfile.py',
+   'PYMODULE'),
+  ('tempfile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tempfile.py',
+   'PYMODULE'),
+  ('textwrap',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\textwrap.py',
+   'PYMODULE'),
+  ('threading',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\threading.py',
+   'PYMODULE'),
+  ('tkinter',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\__init__.py',
+   'PYMODULE'),
+  ('tkinter.colorchooser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\colorchooser.py',
+   'PYMODULE'),
+  ('tkinter.commondialog',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\commondialog.py',
+   'PYMODULE'),
+  ('tkinter.constants',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\constants.py',
+   'PYMODULE'),
+  ('tkinter.dialog',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\dialog.py',
+   'PYMODULE'),
+  ('tkinter.filedialog',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\filedialog.py',
+   'PYMODULE'),
+  ('tkinter.font',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\font.py',
+   'PYMODULE'),
+  ('tkinter.messagebox',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\messagebox.py',
+   'PYMODULE'),
+  ('tkinter.simpledialog',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\simpledialog.py',
+   'PYMODULE'),
+  ('tkinter.ttk',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tkinter\\ttk.py',
+   'PYMODULE'),
+  ('token',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\token.py',
+   'PYMODULE'),
+  ('tokenize',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tokenize.py',
+   'PYMODULE'),
+  ('tomllib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tomllib\\__init__.py',
+   'PYMODULE'),
+  ('tomllib._parser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tomllib\\_parser.py',
+   'PYMODULE'),
+  ('tomllib._re',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tomllib\\_re.py',
+   'PYMODULE'),
+  ('tomllib._types',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tomllib\\_types.py',
+   'PYMODULE'),
+  ('tracemalloc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tracemalloc.py',
+   'PYMODULE'),
+  ('ttkbootstrap',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.__main__',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\__main__.py',
+   'PYMODULE'),
+  ('ttkbootstrap._pyinstaller',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\_pyinstaller\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap._pyinstaller.hook-ttkbootstrap',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\_pyinstaller\\hook-ttkbootstrap.py',
+   'PYMODULE'),
+  ('ttkbootstrap.assets',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\assets\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.assets.elements',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\assets\\elements\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.cli',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\cli.py',
+   'PYMODULE'),
+  ('ttkbootstrap.colorutils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\colorutils.py',
+   'PYMODULE'),
+  ('ttkbootstrap.constants',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\constants.py',
+   'PYMODULE'),
+  ('ttkbootstrap.convert_theme',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\convert_theme.py',
+   'PYMODULE'),
+  ('ttkbootstrap.dialogs',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\dialogs\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.dialogs.base',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\dialogs\\base.py',
+   'PYMODULE'),
+  ('ttkbootstrap.dialogs.colorchooser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\dialogs\\colorchooser.py',
+   'PYMODULE'),
+  ('ttkbootstrap.dialogs.colordropper',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\dialogs\\colordropper.py',
+   'PYMODULE'),
+  ('ttkbootstrap.dialogs.datepicker',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\dialogs\\datepicker.py',
+   'PYMODULE'),
+  ('ttkbootstrap.dialogs.filedialog',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\dialogs\\filedialog.py',
+   'PYMODULE'),
+  ('ttkbootstrap.dialogs.fontdialog',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\dialogs\\fontdialog.py',
+   'PYMODULE'),
+  ('ttkbootstrap.dialogs.message',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\dialogs\\message.py',
+   'PYMODULE'),
+  ('ttkbootstrap.dialogs.query',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\dialogs\\query.py',
+   'PYMODULE'),
+  ('ttkbootstrap.internal',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\internal\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.internal.busy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\internal\\busy.py',
+   'PYMODULE'),
+  ('ttkbootstrap.internal.configure_delegation',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\internal\\configure_delegation.py',
+   'PYMODULE'),
+  ('ttkbootstrap.internal.positioning',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\internal\\positioning.py',
+   'PYMODULE'),
+  ('ttkbootstrap.internal.publisher',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\internal\\publisher.py',
+   'PYMODULE'),
+  ('ttkbootstrap.internal.utility',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\internal\\utility.py',
+   'PYMODULE'),
+  ('ttkbootstrap.internal.wheel',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\internal\\wheel.py',
+   'PYMODULE'),
+  ('ttkbootstrap.localization',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\localization\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.localization.api',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\localization\\api.py',
+   'PYMODULE'),
+  ('ttkbootstrap.localization.msgcat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\localization\\msgcat.py',
+   'PYMODULE'),
+  ('ttkbootstrap.localization.msgs',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\localization\\msgs.py',
+   'PYMODULE'),
+  ('ttkbootstrap.menu',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\menu.py',
+   'PYMODULE'),
+  ('ttkbootstrap.publisher',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\publisher.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style._compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\_compat.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.assets',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\assets.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.bootstyle',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\bootstyle.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.button',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\button.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.calendar',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\calendar.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.checkbutton',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\checkbutton.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.combobox',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\combobox.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.entry',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\entry.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.floodgauge',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\floodgauge.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.frame',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\frame.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.label',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\label.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.labelframe',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\labelframe.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.menubutton',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\menubutton.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.notebook',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\notebook.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.panedwindow',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\panedwindow.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.progressbar',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\progressbar.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.radiobutton',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\radiobutton.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.registry',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\registry.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.scale',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\scale.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.scrollbar',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\scrollbar.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.separator',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\separator.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.sizegrip',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\sizegrip.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.spinbox',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\spinbox.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.toggle',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\toggle.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.toolbutton',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\toolbutton.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.treeview',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\treeview.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders\\utils.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders_tk',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders_tk.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.builders_ttk',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\builders_ttk.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.elements',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\elements.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.engine',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\engine.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.icons',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\icons.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.layout',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\layout.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.scaling',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\scaling.py',
+   'PYMODULE'),
+  ('ttkbootstrap.style.theme',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\style\\theme.py',
+   'PYMODULE'),
+  ('ttkbootstrap.themes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\themes\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.themes.builtin',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\themes\\builtin.py',
+   'PYMODULE'),
+  ('ttkbootstrap.themes.legacy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\themes\\legacy.py',
+   'PYMODULE'),
+  ('ttkbootstrap.themes.standard',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\themes\\standard.py',
+   'PYMODULE'),
+  ('ttkbootstrap.utility',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\utility.py',
+   'PYMODULE'),
+  ('ttkbootstrap.utils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\utils\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.utils.color',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\utils\\color.py',
+   'PYMODULE'),
+  ('ttkbootstrap.utils.config',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\utils\\config.py',
+   'PYMODULE'),
+  ('ttkbootstrap.utils.fonts',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\utils\\fonts.py',
+   'PYMODULE'),
+  ('ttkbootstrap.utils.platform',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\utils\\platform.py',
+   'PYMODULE'),
+  ('ttkbootstrap.utils.scaling',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\utils\\scaling.py',
+   'PYMODULE'),
+  ('ttkbootstrap.validation',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\validation.py',
+   'PYMODULE'),
+  ('ttkbootstrap.widgets',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\widgets\\__init__.py',
+   'PYMODULE'),
+  ('ttkbootstrap.widgets.dateentry',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\widgets\\dateentry.py',
+   'PYMODULE'),
+  ('ttkbootstrap.widgets.floodgauge',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\widgets\\floodgauge.py',
+   'PYMODULE'),
+  ('ttkbootstrap.widgets.labeledscale',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\widgets\\labeledscale.py',
+   'PYMODULE'),
+  ('ttkbootstrap.widgets.meter',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\widgets\\meter.py',
+   'PYMODULE'),
+  ('ttkbootstrap.widgets.scrolled',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\widgets\\scrolled.py',
+   'PYMODULE'),
+  ('ttkbootstrap.widgets.tableview',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\widgets\\tableview.py',
+   'PYMODULE'),
+  ('ttkbootstrap.widgets.toast',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\widgets\\toast.py',
+   'PYMODULE'),
+  ('ttkbootstrap.widgets.tooltip',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\widgets\\tooltip.py',
+   'PYMODULE'),
+  ('ttkbootstrap.window',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkbootstrap\\window.py',
+   'PYMODULE'),
+  ('ttkcreator',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkcreator\\__init__.py',
+   'PYMODULE'),
+  ('ttkcreator.__main__',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ttkcreator\\__main__.py',
+   'PYMODULE'),
+  ('tty',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\tty.py',
+   'PYMODULE'),
+  ('typing',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\typing.py',
+   'PYMODULE'),
+  ('typing_extensions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\typing_extensions.py',
+   'PYMODULE'),
+  ('unittest',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\__init__.py',
+   'PYMODULE'),
+  ('unittest._log',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\_log.py',
+   'PYMODULE'),
+  ('unittest.async_case',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\async_case.py',
+   'PYMODULE'),
+  ('unittest.case',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\case.py',
+   'PYMODULE'),
+  ('unittest.loader',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\loader.py',
+   'PYMODULE'),
+  ('unittest.main',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\main.py',
+   'PYMODULE'),
+  ('unittest.result',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\result.py',
+   'PYMODULE'),
+  ('unittest.runner',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\runner.py',
+   'PYMODULE'),
+  ('unittest.signals',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\signals.py',
+   'PYMODULE'),
+  ('unittest.suite',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\suite.py',
+   'PYMODULE'),
+  ('unittest.util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\unittest\\util.py',
+   'PYMODULE'),
+  ('urllib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\__init__.py',
+   'PYMODULE'),
+  ('urllib.error',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\error.py',
+   'PYMODULE'),
+  ('urllib.parse',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\parse.py',
+   'PYMODULE'),
+  ('urllib.request',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py',
+   'PYMODULE'),
+  ('urllib.response',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\response.py',
+   'PYMODULE'),
+  ('urllib3',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\__init__.py',
+   'PYMODULE'),
+  ('urllib3._base_connection',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\_base_connection.py',
+   'PYMODULE'),
+  ('urllib3._collections',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\_collections.py',
+   'PYMODULE'),
+  ('urllib3._request_methods',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\_request_methods.py',
+   'PYMODULE'),
+  ('urllib3._version',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\_version.py',
+   'PYMODULE'),
+  ('urllib3.connection',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\connection.py',
+   'PYMODULE'),
+  ('urllib3.connectionpool',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\connectionpool.py',
+   'PYMODULE'),
+  ('urllib3.contrib',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\contrib\\__init__.py',
+   'PYMODULE'),
+  ('urllib3.contrib.emscripten',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\contrib\\emscripten\\__init__.py',
+   'PYMODULE'),
+  ('urllib3.contrib.emscripten.connection',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\contrib\\emscripten\\connection.py',
+   'PYMODULE'),
+  ('urllib3.contrib.emscripten.fetch',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\contrib\\emscripten\\fetch.py',
+   'PYMODULE'),
+  ('urllib3.contrib.emscripten.request',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\contrib\\emscripten\\request.py',
+   'PYMODULE'),
+  ('urllib3.contrib.emscripten.response',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\contrib\\emscripten\\response.py',
+   'PYMODULE'),
+  ('urllib3.contrib.pyopenssl',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\contrib\\pyopenssl.py',
+   'PYMODULE'),
+  ('urllib3.contrib.socks',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\contrib\\socks.py',
+   'PYMODULE'),
+  ('urllib3.exceptions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\exceptions.py',
+   'PYMODULE'),
+  ('urllib3.fields',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\fields.py',
+   'PYMODULE'),
+  ('urllib3.filepost',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\filepost.py',
+   'PYMODULE'),
+  ('urllib3.http2',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\http2\\__init__.py',
+   'PYMODULE'),
+  ('urllib3.http2.connection',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\http2\\connection.py',
+   'PYMODULE'),
+  ('urllib3.http2.probe',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\http2\\probe.py',
+   'PYMODULE'),
+  ('urllib3.poolmanager',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\poolmanager.py',
+   'PYMODULE'),
+  ('urllib3.response',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\response.py',
+   'PYMODULE'),
+  ('urllib3.util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\__init__.py',
+   'PYMODULE'),
+  ('urllib3.util.connection',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\connection.py',
+   'PYMODULE'),
+  ('urllib3.util.proxy',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\proxy.py',
+   'PYMODULE'),
+  ('urllib3.util.request',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\request.py',
+   'PYMODULE'),
+  ('urllib3.util.response',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\response.py',
+   'PYMODULE'),
+  ('urllib3.util.retry',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\retry.py',
+   'PYMODULE'),
+  ('urllib3.util.ssl_',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\ssl_.py',
+   'PYMODULE'),
+  ('urllib3.util.ssl_match_hostname',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\ssl_match_hostname.py',
+   'PYMODULE'),
+  ('urllib3.util.ssltransport',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\ssltransport.py',
+   'PYMODULE'),
+  ('urllib3.util.timeout',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\timeout.py',
+   'PYMODULE'),
+  ('urllib3.util.url',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\url.py',
+   'PYMODULE'),
+  ('urllib3.util.util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\util.py',
+   'PYMODULE'),
+  ('urllib3.util.wait',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\urllib3\\util\\wait.py',
+   'PYMODULE'),
+  ('uuid',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\uuid.py',
+   'PYMODULE'),
+  ('webbrowser',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\webbrowser.py',
+   'PYMODULE'),
+  ('win32ctypes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\__init__.py',
+   'PYMODULE'),
+  ('win32ctypes.core',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\__init__.py',
+   'PYMODULE'),
+  ('win32ctypes.core._winerrors',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\_winerrors.py',
+   'PYMODULE'),
+  ('win32ctypes.core.cffi',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\cffi\\__init__.py',
+   'PYMODULE'),
+  ('win32ctypes.core.cffi._authentication',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\cffi\\_authentication.py',
+   'PYMODULE'),
+  ('win32ctypes.core.cffi._common',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\cffi\\_common.py',
+   'PYMODULE'),
+  ('win32ctypes.core.cffi._dll',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\cffi\\_dll.py',
+   'PYMODULE'),
+  ('win32ctypes.core.cffi._nl_support',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\cffi\\_nl_support.py',
+   'PYMODULE'),
+  ('win32ctypes.core.cffi._resource',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\cffi\\_resource.py',
+   'PYMODULE'),
+  ('win32ctypes.core.cffi._system_information',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\cffi\\_system_information.py',
+   'PYMODULE'),
+  ('win32ctypes.core.cffi._time',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\cffi\\_time.py',
+   'PYMODULE'),
+  ('win32ctypes.core.cffi._util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\cffi\\_util.py',
+   'PYMODULE'),
+  ('win32ctypes.core.compat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\compat.py',
+   'PYMODULE'),
+  ('win32ctypes.core.ctypes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\ctypes\\__init__.py',
+   'PYMODULE'),
+  ('win32ctypes.core.ctypes._authentication',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\ctypes\\_authentication.py',
+   'PYMODULE'),
+  ('win32ctypes.core.ctypes._common',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\ctypes\\_common.py',
+   'PYMODULE'),
+  ('win32ctypes.core.ctypes._dll',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\ctypes\\_dll.py',
+   'PYMODULE'),
+  ('win32ctypes.core.ctypes._nl_support',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\ctypes\\_nl_support.py',
+   'PYMODULE'),
+  ('win32ctypes.core.ctypes._resource',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\ctypes\\_resource.py',
+   'PYMODULE'),
+  ('win32ctypes.core.ctypes._system_information',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\ctypes\\_system_information.py',
+   'PYMODULE'),
+  ('win32ctypes.core.ctypes._time',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\ctypes\\_time.py',
+   'PYMODULE'),
+  ('win32ctypes.core.ctypes._util',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\core\\ctypes\\_util.py',
+   'PYMODULE'),
+  ('win32ctypes.pywin32',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\pywin32\\__init__.py',
+   'PYMODULE'),
+  ('win32ctypes.pywin32.pywintypes',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\pywin32\\pywintypes.py',
+   'PYMODULE'),
+  ('win32ctypes.pywin32.win32api',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\pywin32\\win32api.py',
+   'PYMODULE'),
+  ('win32ctypes.pywin32.win32cred',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\pywin32\\win32cred.py',
+   'PYMODULE'),
+  ('win32ctypes.version',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\win32ctypes\\version.py',
+   'PYMODULE'),
+  ('xml',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\__init__.py',
+   'PYMODULE'),
+  ('xml.etree',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\etree\\__init__.py',
+   'PYMODULE'),
+  ('xml.etree.ElementInclude',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\etree\\ElementInclude.py',
+   'PYMODULE'),
+  ('xml.etree.ElementPath',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\etree\\ElementPath.py',
+   'PYMODULE'),
+  ('xml.etree.ElementTree',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\etree\\ElementTree.py',
+   'PYMODULE'),
+  ('xml.etree.cElementTree',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\etree\\cElementTree.py',
+   'PYMODULE'),
+  ('xml.parsers',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\parsers\\__init__.py',
+   'PYMODULE'),
+  ('xml.parsers.expat',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\parsers\\expat.py',
+   'PYMODULE'),
+  ('xml.sax',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\sax\\__init__.py',
+   'PYMODULE'),
+  ('xml.sax._exceptions',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\sax\\_exceptions.py',
+   'PYMODULE'),
+  ('xml.sax.expatreader',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\sax\\expatreader.py',
+   'PYMODULE'),
+  ('xml.sax.handler',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\sax\\handler.py',
+   'PYMODULE'),
+  ('xml.sax.saxutils',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\sax\\saxutils.py',
+   'PYMODULE'),
+  ('xml.sax.xmlreader',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xml\\sax\\xmlreader.py',
+   'PYMODULE'),
+  ('xmlrpc',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xmlrpc\\__init__.py',
+   'PYMODULE'),
+  ('xmlrpc.client',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\xmlrpc\\client.py',
+   'PYMODULE'),
+  ('zipfile',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\zipfile\\__init__.py',
+   'PYMODULE'),
+  ('zipfile._path',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\zipfile\\_path\\__init__.py',
+   'PYMODULE'),
+  ('zipfile._path.glob',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\zipfile\\_path\\glob.py',
+   'PYMODULE'),
+  ('zipimport',
+   'C:\\Users\\Felipe '
+   'Romero\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\zipimport.py',
+   'PYMODULE')])

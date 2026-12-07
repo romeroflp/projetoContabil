@@ -1,4 +1,5 @@
-"""Interface (tkinter + ttkbootstrap). Toda a lógica pesada fica em downloader.py / sefaz.py."""
+"""Interface (tkinter + ttkbootstrap) em tema escuro.
+Toda a lógica pesada fica em downloader.py, sefaz.py e manifestacao.py; aqui só tela e eventos."""
 from __future__ import annotations
 
 import os
@@ -8,11 +9,12 @@ import sys
 import threading
 import tkinter as tk
 from datetime import date, datetime, timedelta
-from tkinter import filedialog, messagebox, simpledialog
+from importlib.metadata import PackageNotFoundError, version
+from tkinter import filedialog
 
 import ttkbootstrap as ttk
 
-from . import storage
+from . import dialogos, storage, tema
 from .certificado import CertificadoError, CertInfo, ler_certificado
 from .downloader import Resultado, baixar
 from .manifestacao import (ManifestadorPfx, ManifestadorWindows, MockManifestador, ResultadoManifestacao,
@@ -22,6 +24,22 @@ from .windows_store import IS_WINDOWS, DistDFeWindowsClient, listar_certificados
 
 FMT = "%d/%m/%Y"
 AMBIENTES = {"Produção": 1, "Homologação": 2}
+COR_ESTADO = {"normal": tema.TEXTO, "mudo": tema.MUDO, "ok": tema.SUCESSO, "aviso": tema.AVISO, "erro": tema.PERIGO}
+F = tema.FONTE
+
+
+def _ttkb_2() -> bool:
+    try:
+        return int(version("ttkbootstrap").split(".")[0]) >= 2
+    except (PackageNotFoundError, ValueError):
+        return False
+
+
+def campo_data(pai: tk.Misc, data: date) -> ttk.DateEntry:
+    """DateEntry compatível com o ttkbootstrap 1.x (dateformat/startdate) e o 2.x (date_format/start_date)."""
+    if _ttkb_2():
+        return ttk.DateEntry(pai, date_format=FMT, start_date=data, width=12)
+    return ttk.DateEntry(pai, dateformat=FMT, startdate=data, width=12)
 
 
 def abrir_pasta(caminho: str) -> None:
@@ -53,8 +71,12 @@ class App:
         self.rodando = False
         self._mock: MockClient | None = None  # a base simulada precisa persistir entre baixar e manifestar
         self._mostrar_pasta = False
+        self._avanc_visivel = False
 
-        self.root = ttk.Window(title="Baixar XML NF-e", themename="flatly", size=(620, 720), minsize=(580, 600))
+        self._definir_id_do_app()
+        self.root = ttk.Window(title="SR Contabilidade · Download de XML NF-e")  # o tema escuro vem de tema.aplicar
+        tema.aplicar(self.root)
+        tema.centralizar(self.root)
         self.root.protocol("WM_DELETE_WINDOW", self._fechar)
 
         self.v_pfx = tk.StringVar(value=self.cfg.pfx_path)
@@ -63,117 +85,237 @@ class App:
         self.v_amb = tk.StringVar(value="Produção" if self.cfg.ambiente == 1 else "Homologação")
         self.v_nsu = tk.StringVar(value=NSU_ZERO)
         self.v_demo = tk.BooleanVar(value=False)
-        self.v_status = tk.StringVar(value="Pronto para baixar.")
+        self.v_titulo = tk.StringVar(value="Pronto para baixar")
+        self.v_status = tk.StringVar(value="Escolha o certificado, a pasta dos XMLs e o período.")
+        self.v_salvos = tk.StringVar(value="–")
+        self.v_fora = tk.StringVar(value="–")
+        self.v_pend = tk.StringVar(value="0")
         self._montar()
         self._atualizar_nsu()
         self._poll_id = self.root.after(100, self._poll)
         self._iniciar_certificados()
 
+    # ---------- janela ----------
+    @staticmethod
+    def _definir_id_do_app() -> None:
+        """No Windows, faz a barra de tarefas mostrar o ícone do app (e não o do Python)."""
+        if sys.platform.startswith("win"):
+            try:
+                import ctypes
+                ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("SRContabilidade.BaixaXML")
+            except Exception:
+                pass
+
     # ---------- layout ----------
     def _montar(self) -> None:
-        f = ttk.Frame(self.root, padding=24)
-        f.pack(fill="both", expand=True)
-        f.columnconfigure(1, weight=1)
+        self._montar_cabecalho()
+        corpo = tk.Frame(self.root, bg=tema.BG)
+        corpo.pack(fill="both", expand=True, padx=32, pady=(28, 20))
+        corpo.columnconfigure(0, minsize=470)
+        corpo.columnconfigure(1, weight=1)
+        corpo.rowconfigure(0, weight=1)
+        esq = tk.Frame(corpo, bg=tema.BG)
+        esq.grid(row=0, column=0, sticky="nsew", padx=(0, 28))
+        dire = tk.Frame(corpo, bg=tema.BG)
+        dire.grid(row=0, column=1, sticky="nsew")
+        self._montar_esquerda(esq)
+        self._montar_direita(dire)
 
-        ttk.Label(f, text="Baixar XML de NF-e", font=("Segoe UI", 16, "bold")).grid(
-            row=0, column=0, columnspan=3, sticky="w", pady=(0, 16))
+    def _montar_cabecalho(self) -> None:
+        cab = tk.Frame(self.root, bg=tema.NAVY, height=84)
+        cab.pack(fill="x")
+        cab.pack_propagate(False)
+        textos = tk.Frame(cab, bg=tema.NAVY)
+        textos.pack(side="left", padx=32)
+        tk.Label(textos, text="SR Contabilidade", font=(F, 20, "bold"), bg=tema.NAVY, fg="#FFFFFF").pack(anchor="w")
+        tk.Label(textos, text="Download de XML NF-e  ·  Distribuição DF-e do Ambiente Nacional", font=(F, 9),
+                 bg=tema.NAVY, fg="#9DB4DD").pack(anchor="w")
+        self.chip = tk.Label(cab, font=(F, 8, "bold"), padx=14, pady=5)
+        self.chip.pack(side="right", padx=32)
+        tk.Frame(self.root, bg=tema.BORDA, height=1).pack(fill="x")
 
-        ttk.Label(f, text="Certificado").grid(row=1, column=0, sticky="w", pady=6)
-        self.cb_cert = ttk.Combobox(f, state="readonly")
-        self.cb_cert.grid(row=1, column=1, sticky="ew", padx=8)
+    def _cartao(self, pai: tk.Misc, titulo: str, preencher: bool = False, empacotar: bool = True):
+        ext = tk.Frame(pai, bg=tema.SUPERFICIE, highlightbackground=tema.BORDA, highlightcolor=tema.BORDA,
+                       highlightthickness=1)
+        if empacotar:
+            ext.pack(fill="both" if preencher else "x", expand=preencher, pady=(0, 16))
+        miolo = tk.Frame(ext, bg=tema.SUPERFICIE)
+        miolo.pack(fill="both", expand=True, padx=20, pady=(16, 18))
+        tk.Label(miolo, text=titulo.upper(), bg=tema.SUPERFICIE, fg=tema.MUDO, font=(F, 8, "bold"),
+                 anchor="w").pack(fill="x", pady=(0, 10))
+        conteudo = tk.Frame(miolo, bg=tema.SUPERFICIE)
+        conteudo.pack(fill="both", expand=True)
+        return ext, conteudo
+
+    @staticmethod
+    def _link(pai: tk.Misc, texto: str, comando, bg: str) -> tk.Label:
+        """Link de texto (alinhado e sem retângulo de fundo, ao contrário do botão ttk 'link')."""
+        l = tk.Label(pai, text=texto, bg=bg, fg=tema.AZUL_CLARO, font=(F, 10), cursor="hand2", anchor="w",
+                     takefocus=1)
+        l.bind("<Button-1>", lambda e: comando())
+        l.bind("<Return>", lambda e: comando())
+        l.bind("<space>", lambda e: comando())
+        l.bind("<Enter>", lambda e: l.configure(fg="#8DBEFF"))
+        l.bind("<Leave>", lambda e: l.configure(fg=tema.AZUL_CLARO))
+        return l
+
+    @staticmethod
+    def _rotulo(pai: tk.Misc, texto: str) -> tk.Label:
+        return tk.Label(pai, text=texto, bg=tema.SUPERFICIE, fg=tema.MUDO, font=(F, 9), anchor="w")
+
+    def _montar_esquerda(self, esq: tk.Frame) -> None:
+        # ações ficam no rodapé da coluna
+        acoes = tk.Frame(esq, bg=tema.BG)
+        acoes.pack(side="bottom", fill="x")
+        acoes.columnconfigure(0, weight=1)
+        self.b_baixar = ttk.Button(acoes, text="Baixar XML", command=self.iniciar, bootstyle="primary")
+        self.b_baixar.grid(row=0, column=0, sticky="ew", ipady=9)
+        self.b_cancel = ttk.Button(acoes, text="Cancelar", bootstyle="secondary-outline",
+                                   command=self.cancel.set, state="disabled")
+        self.b_cancel.grid(row=0, column=1, padx=(10, 0), ipady=9)
+
+        # certificado
+        _, c = self._cartao(esq, "Certificado")
+        c.columnconfigure(0, weight=1)
+        self.cb_cert = ttk.Combobox(c, state="readonly")
+        self.cb_cert.grid(row=0, column=0, sticky="ew")
         self.cb_cert.bind("<<ComboboxSelected>>", self._ao_selecionar_cert)
-        self.b_atualizar = ttk.Button(f, text="Atualizar", command=self._atualizar_certs, bootstyle="secondary-outline")
-        self.b_atualizar.grid(row=1, column=2)
-        self.l_cert = ttk.Label(f, text="Nenhum certificado carregado.", bootstyle="secondary", wraplength=290)
-        self.l_cert.grid(row=2, column=1, sticky="w", padx=8)
-        ttk.Button(f, text="Usar arquivo .pfx…", command=self.escolher_certificado, bootstyle="link").grid(
-            row=2, column=2, sticky="e")
+        self.b_atualizar = ttk.Button(c, text="Atualizar", command=self._atualizar_certs,
+                                      bootstyle="secondary-outline", width=9)
+        self.b_atualizar.grid(row=0, column=1, padx=(10, 0))
+        self.l_cert = tk.Label(c, text="Nenhum certificado carregado.", bg=tema.SUPERFICIE, fg=tema.MUDO,
+                               anchor="w", justify="left", wraplength=400, font=(F, 9))
+        self.l_cert.grid(row=1, column=0, columnspan=2, sticky="w", pady=(10, 0))
+        self._link(c, "Usar arquivo .pfx…", self.escolher_certificado, tema.SUPERFICIE).grid(
+            row=2, column=0, sticky="w", pady=(8, 0))
 
-        ttk.Label(f, text="Pasta dos XMLs").grid(row=3, column=0, sticky="w", pady=(14, 6))
-        ttk.Entry(f, textvariable=self.v_pasta).grid(row=3, column=1, sticky="ew", padx=8, pady=(14, 6))
-        ttk.Button(f, text="Selecionar…", command=self.escolher_pasta, bootstyle="secondary-outline").grid(row=3, column=2, pady=(14, 6))
+        # destino
+        _, c = self._cartao(esq, "Pasta dos XMLs")
+        c.columnconfigure(0, weight=1)
+        ttk.Entry(c, textvariable=self.v_pasta).grid(row=0, column=0, sticky="ew")
+        ttk.Button(c, text="Selecionar…", command=self.escolher_pasta, bootstyle="secondary-outline",
+                   width=11).grid(row=0, column=1, padx=(10, 0))
 
-        ttk.Label(f, text="UF / Ambiente").grid(row=4, column=0, sticky="w", pady=6)
-        linha = ttk.Frame(f)
-        linha.grid(row=4, column=1, columnspan=2, sticky="w", padx=8)
-        ttk.Combobox(linha, textvariable=self.v_uf, values=sorted(UF_CODIGO), width=5, state="readonly").pack(side="left")
-        cb = ttk.Combobox(linha, textvariable=self.v_amb, values=list(AMBIENTES), width=14, state="readonly")
-        cb.pack(side="left", padx=8)
-        cb.bind("<<ComboboxSelected>>", lambda e: self._atualizar_nsu())
+        # consulta
+        _, c = self._cartao(esq, "Consulta")
+        c.columnconfigure((0, 1), weight=1, uniform="campo")
+        self._rotulo(c, "UF").grid(row=0, column=0, sticky="w")
+        self._rotulo(c, "Ambiente").grid(row=0, column=1, sticky="w", padx=(12, 0))
+        ttk.Combobox(c, textvariable=self.v_uf, values=sorted(UF_CODIGO), state="readonly").grid(
+            row=1, column=0, sticky="ew", pady=(4, 12))
+        cb_amb = ttk.Combobox(c, textvariable=self.v_amb, values=list(AMBIENTES), state="readonly")
+        cb_amb.grid(row=1, column=1, sticky="ew", padx=(12, 0), pady=(4, 12))
+        cb_amb.bind("<<ComboboxSelected>>", lambda e: self._atualizar_nsu())
 
         ini, fim = mes_anterior()
         de = datetime.strptime(self.cfg.periodo_de, FMT).date() if self.cfg.periodo_de else ini
         ate = datetime.strptime(self.cfg.periodo_ate, FMT).date() if self.cfg.periodo_ate else fim
-        ttk.Label(f, text="Período").grid(row=5, column=0, sticky="w", pady=6)
-        per = ttk.Frame(f)
-        per.grid(row=5, column=1, columnspan=2, sticky="w", padx=8)
-        self.d_de = ttk.DateEntry(per, dateformat=FMT, startdate=de, width=11)
-        self.d_de.pack(side="left")
-        ttk.Label(per, text="até").pack(side="left", padx=8)
-        self.d_ate = ttk.DateEntry(per, dateformat=FMT, startdate=ate, width=11)
-        self.d_ate.pack(side="left")
+        self._rotulo(c, "Período inicial").grid(row=2, column=0, sticky="w")
+        self._rotulo(c, "Período final").grid(row=2, column=1, sticky="w", padx=(12, 0))
+        self.d_de = campo_data(c, de)
+        self.d_de.grid(row=3, column=0, sticky="w", pady=(4, 0))
+        self.d_ate = campo_data(c, ate)
+        self.d_ate.grid(row=3, column=1, sticky="w", padx=(12, 0), pady=(4, 0))
 
-        # avançado (recolhido)
-        self.b_avanc = ttk.Button(f, text="Avançado ▸", bootstyle="link", command=self._toggle_avancado)
-        self.b_avanc.grid(row=6, column=0, columnspan=3, sticky="w", pady=(10, 0))
-        self.f_avanc = ttk.Frame(f)
-        ttk.Label(self.f_avanc, text="Último NSU").grid(row=0, column=0, sticky="w")
-        ttk.Entry(self.f_avanc, textvariable=self.v_nsu, width=18).grid(row=0, column=1, padx=8)
-        ttk.Button(self.f_avanc, text="Zerar", bootstyle="secondary-outline",
-                   command=lambda: self.v_nsu.set(NSU_ZERO)).grid(row=0, column=2)
-        ttk.Button(self.f_avanc, text="Limpar pendentes", bootstyle="secondary-outline",
-                   command=self._limpar_pendentes).grid(row=0, column=3, padx=(8, 0))
-        ttk.Checkbutton(self.f_avanc, text="Modo demonstração", variable=self.v_demo,
-                        command=self._atualizar_nsu, bootstyle="round-toggle").grid(
-            row=1, column=0, columnspan=4, sticky="w", pady=(8, 0))
+    def _montar_direita(self, dire: tk.Frame) -> None:
+        _, c = self._cartao(dire, "Atividade", preencher=True)
+        c.columnconfigure(0, weight=1)
+        c.rowconfigure(7, weight=1)
 
-        self.f_botoes = ttk.Frame(f)
-        self.f_botoes.grid(row=8, column=0, columnspan=3, sticky="ew", pady=(18, 10))
-        self.f_botoes.columnconfigure(0, weight=1)
-        self.b_baixar = ttk.Button(self.f_botoes, text="Baixar XML", command=self.iniciar, bootstyle="primary")
-        self.b_baixar.grid(row=0, column=0, sticky="ew", ipady=6)
-        self.b_cancel = ttk.Button(self.f_botoes, text="Cancelar", bootstyle="secondary-outline",
-                                   command=self.cancel.set, state="disabled")
-        self.b_cancel.grid(row=0, column=1, padx=(8, 0), ipady=6)
+        self.l_titulo = tk.Label(c, textvariable=self.v_titulo, bg=tema.SUPERFICIE, fg=tema.TEXTO,
+                                 font=(F, 18, "bold"), anchor="w")
+        self.l_titulo.grid(row=0, column=0, sticky="ew")
+        self.l_status = tk.Label(c, textvariable=self.v_status, bg=tema.SUPERFICIE, fg=tema.MUDO, anchor="nw",
+                                 justify="left", wraplength=560, font=(F, 10))
+        self.l_status.grid(row=1, column=0, sticky="ew", pady=(6, 0))
+        c.bind("<Configure>", lambda e: self.l_status.configure(wraplength=max(e.width - 10, 240)))
 
-        self.barra = ttk.Progressbar(f, maximum=100, bootstyle="success")
-        self.barra.grid(row=9, column=0, columnspan=3, sticky="ew")
-        self.l_status = ttk.Label(f, textvariable=self.v_status, wraplength=540, justify="left")
-        self.l_status.grid(row=10, column=0, columnspan=3, sticky="w", pady=(10, 0))
-        self.f_acoes = ttk.Frame(f)
-        self.b_abrir = ttk.Button(self.f_acoes, text="Abrir pasta", bootstyle="link",
-                                  command=lambda: abrir_pasta(self.v_pasta.get()))
-        self.b_manif = ttk.Button(self.f_acoes, text="Manifestar ciência", bootstyle="warning-outline",
+        self.barra = ttk.Progressbar(c, maximum=100, style="sr.Horizontal.TProgressbar")
+        self.barra.grid(row=2, column=0, sticky="ew", pady=18)
+
+        estat = tk.Frame(c, bg=tema.SUPERFICIE)
+        estat.grid(row=3, column=0, sticky="ew")
+        for i, (var, legenda) in enumerate(((self.v_salvos, "XML salvos"), (self.v_fora, "Fora do período"),
+                                            (self.v_pend, "Aguardam ciência"))):
+            estat.columnconfigure(i, weight=1, uniform="estat")
+            t = tk.Frame(estat, bg=tema.INPUT, highlightbackground=tema.BORDA, highlightthickness=1)
+            t.grid(row=0, column=i, sticky="ew", padx=(0 if i == 0 else 10, 0))
+            tk.Label(t, textvariable=var, bg=tema.INPUT, fg="#FFFFFF", font=(F, 22, "bold"), anchor="w").pack(
+                fill="x", padx=14, pady=(12, 0))
+            tk.Label(t, text=legenda, bg=tema.INPUT, fg=tema.MUDO, font=(F, 9), anchor="w").pack(
+                fill="x", padx=14, pady=(0, 12))
+
+        self.f_acoes = tk.Frame(c, bg=tema.SUPERFICIE)
+        self.b_abrir = self._link(self.f_acoes, "Abrir pasta", lambda: abrir_pasta(self.v_pasta.get()),
+                                  tema.SUPERFICIE)
+        self.b_manif = ttk.Button(self.f_acoes, text="Manifestar ciência", bootstyle="info-outline",
                                   command=self.manifestar)
 
-        self.b_log = ttk.Button(f, text="Detalhes ▸", bootstyle="link", command=self._toggle_log)
-        self.b_log.grid(row=12, column=0, columnspan=3, sticky="w", pady=(10, 0))
-        self.f_log = ttk.Frame(f)
-        self.log = tk.Text(self.f_log, height=9, state="disabled", font=("Consolas", 9), wrap="word")
-        sb = ttk.Scrollbar(self.f_log, command=self.log.yview)
-        self.log.configure(yscrollcommand=sb.set)
-        self.log.pack(side="left", fill="both", expand=True)
-        sb.pack(side="right", fill="y")
-        f.rowconfigure(13, weight=1)
-        self._log_visivel = self._avanc_visivel = False
+        # avançado (recolhido): NSU, pendentes e modo demonstração
+        self.f_avanc = tk.Frame(c, bg=tema.SUPERFICIE)
+        tk.Frame(self.f_avanc, bg=tema.BORDA, height=1).grid(row=0, column=0, columnspan=4, sticky="ew",
+                                                              pady=(0, 14))
+        self._rotulo(self.f_avanc, "Último NSU").grid(row=1, column=0, sticky="w")
+        ttk.Entry(self.f_avanc, textvariable=self.v_nsu, width=16).grid(row=1, column=1, padx=10)
+        ttk.Button(self.f_avanc, text="Zerar", bootstyle="secondary-outline", width=7,
+                   command=lambda: self.v_nsu.set(NSU_ZERO)).grid(row=1, column=2)
+        self.f_avanc.columnconfigure(3, weight=1)
+        ttk.Checkbutton(self.f_avanc, text="Modo demonstração (dados simulados)", variable=self.v_demo,
+                        command=self._atualizar_nsu, bootstyle="round-toggle").grid(
+            row=2, column=0, columnspan=3, sticky="w", pady=(14, 0))
+        ttk.Button(self.f_avanc, text="Limpar pendentes", bootstyle="secondary-outline",
+                   command=self._limpar_pendentes).grid(row=2, column=3, sticky="e", pady=(14, 0))
+
+        titulo_log = tk.Frame(c, bg=tema.SUPERFICIE)
+        titulo_log.grid(row=6, column=0, sticky="ew", pady=(20, 6))
+        tk.Label(titulo_log, text="REGISTRO", bg=tema.SUPERFICIE, fg=tema.MUDO, font=(F, 8, "bold"),
+                 anchor="w").pack(side="left")
+        self.b_avanc = self._link(titulo_log, "Avançado ▸", self._toggle_avancado, tema.SUPERFICIE)
+        self.b_avanc.configure(font=(F, 9))
+        self.b_avanc.pack(side="right")
+        caixa = tk.Frame(c, bg=tema.INPUT, highlightbackground=tema.BORDA, highlightthickness=1)
+        caixa.grid(row=7, column=0, sticky="nsew")
+        self.log = tk.Text(caixa, state="disabled", wrap="word", height=5, bg=tema.INPUT, fg="#B9C7E4",
+                           relief="flat", borderwidth=0, highlightthickness=0, font=("Consolas", 9), padx=12,
+                           pady=10, insertbackground=tema.TEXTO, selectbackground=tema.AZUL)
+        sb = ttk.Scrollbar(caixa, command=self.log.yview, bootstyle="secondary-round")
+
+        def rolar(lo, hi):  # a barra só aparece quando há o que rolar
+            sb.set(lo, hi)
+            sb.grid_remove() if float(lo) <= 0 and float(hi) >= 1 else sb.grid()
+
+        self.log.configure(yscrollcommand=rolar)
+        caixa.columnconfigure(0, weight=1)
+        caixa.rowconfigure(0, weight=1)
+        self.log.grid(row=0, column=0, sticky="nsew")
+        sb.grid(row=0, column=1, sticky="ns")
 
     def _toggle_avancado(self) -> None:
         self._avanc_visivel = not self._avanc_visivel
         if self._avanc_visivel:
-            self.f_avanc.grid(row=7, column=0, columnspan=3, sticky="w", pady=6)
+            self.f_avanc.grid(row=5, column=0, sticky="ew", pady=(18, 0))
         else:
             self.f_avanc.grid_remove()
         self.b_avanc.configure(text="Avançado " + ("▾" if self._avanc_visivel else "▸"))
 
-    def _toggle_log(self) -> None:
-        self._log_visivel = not self._log_visivel
-        if self._log_visivel:
-            self.f_log.grid(row=13, column=0, columnspan=3, sticky="nsew", pady=6)
-        else:
-            self.f_log.grid_remove()
-        self.b_log.configure(text="Detalhes " + ("▾" if self._log_visivel else "▸"))
+    # ---------- estado visual ----------
+    def _definir_status(self, titulo: str, detalhe: str, estado: str = "normal") -> None:
+        self.v_titulo.set(titulo)
+        self.v_status.set(detalhe)
+        self.l_titulo.configure(fg=COR_ESTADO[estado])
 
-    # ---------- ações ----------
+    def _msg_cert(self, texto: str, estado: str = "mudo") -> None:
+        self.l_cert.configure(text=texto, fg=COR_ESTADO[estado])
+
+    def _atualizar_chip(self) -> None:
+        if self.v_demo.get():
+            texto, bg, fg = "DEMONSTRAÇÃO", tema.BORDA, tema.TEXTO
+        elif self.v_amb.get() == "Homologação":
+            texto, bg, fg = "HOMOLOGAÇÃO", tema.AVISO, "#1A1200"
+        else:
+            texto, bg, fg = "PRODUÇÃO", tema.AZUL, "#FFFFFF"
+        self.chip.configure(text=texto, bg=bg, fg=fg)
+
     def _escrever_log(self, msg: str) -> None:
         self.log.configure(state="normal")
         self.log.insert("end", f"{datetime.now():%H:%M:%S}  {msg}\n")
@@ -187,6 +329,7 @@ class App:
     def _atualizar_nsu(self) -> None:
         cnpj, amb = self._chave_nsu()
         self.v_nsu.set(self.cfg.get_nsu(cnpj, amb) if cnpj else NSU_ZERO)
+        self._atualizar_chip()
         self._atualizar_acoes()
 
     # ---------- pendentes de ciência da operação ----------
@@ -196,29 +339,32 @@ class App:
 
     def _atualizar_acoes(self) -> None:
         n = len(self._pendentes())
+        self.v_pend.set(str(n))
         self.b_abrir.pack_forget()
         self.b_manif.pack_forget()
         if self._mostrar_pasta:
-            self.b_abrir.pack(side="left")
+            self.b_abrir.pack(side="left", padx=(0, 6))
         if n:
             self.b_manif.configure(text=f"Manifestar ciência ({n})", state="disabled" if self.rodando else "normal")
             self.b_manif.pack(side="left", padx=12)
         if self._mostrar_pasta or n:
-            self.f_acoes.grid(row=11, column=0, columnspan=3, sticky="w", pady=(4, 0))
+            self.f_acoes.grid(row=4, column=0, sticky="w", pady=(16, 0))
         else:
             self.f_acoes.grid_remove()
 
     def _limpar_pendentes(self) -> None:
         cnpj, amb = self._chave_nsu()
         n = len(self._pendentes())
-        if not n or not messagebox.askyesno(
-                "Limpar pendentes", f"Esquecer as {n} notas que aguardam ciência? Nada é enviado à SEFAZ.",
-                parent=self.root):
+        if not n or not dialogos.confirmar(
+                self.root, "Limpar pendentes",
+                f"Esquecer as {n} notas que aguardam ciência da operação? Nada é enviado à SEFAZ.",
+                rotulo_ok="Limpar"):
             return
         self.cfg.remove_pendentes(cnpj, amb, self._pendentes())
         storage.salvar(self.cfg)
         self._atualizar_acoes()
 
+    # ---------- certificado ----------
     def escolher_certificado(self) -> None:
         caminho = filedialog.askopenfilename(title="Certificado digital A1",
                                              filetypes=[("Certificado A1", "*.pfx *.p12"), ("Todos", "*.*")])
@@ -226,13 +372,14 @@ class App:
             self._carregar_certificado(caminho)
 
     def _carregar_certificado(self, caminho: str) -> bool:
-        senha = simpledialog.askstring("Certificado", "Senha do certificado:", show="*", parent=self.root)
+        senha = dialogos.pedir_senha(self.root, "Senha do certificado",
+                                     f"Digite a senha do arquivo {os.path.basename(caminho)}. Ela não é gravada em disco.")
         if senha is None:
             return False
         try:
             info = ler_certificado(caminho, senha)
         except CertificadoError as e:
-            messagebox.showerror("Certificado", str(e), parent=self.root)
+            dialogos.erro(self.root, "Certificado", str(e))
             return False
         self.cert, self.senha, self.origem = info, senha, "pfx"
         self.v_pfx.set(caminho)
@@ -243,25 +390,23 @@ class App:
 
     def _mostrar_cert(self, info: CertInfo) -> None:
         dias = info.dias_restantes
-        estilo = "danger" if dias < 0 else "warning" if dias < 30 else "success"
+        estado = "erro" if dias < 0 else "aviso" if dias < 30 else "ok"
         sufixo = "VENCIDO" if dias < 0 else f"vence em {dias} dias"
-        self.l_cert.configure(bootstyle=estilo,
-                              text=f"{info.nome} · CNPJ {info.cnpj_formatado} · válido até {info.validade:%d/%m/%Y} ({sufixo})")
+        self._msg_cert(f"{info.nome} · CNPJ {info.cnpj_formatado} · válido até {info.validade:%d/%m/%Y} ({sufixo})",
+                       estado)
 
-    # ---------- certificados do Windows ----------
     def _iniciar_certificados(self) -> None:
         if self.is_windows:
             self._atualizar_certs()
             return
         self.b_atualizar.configure(state="disabled")
-        self.l_cert.configure(bootstyle="secondary",
-                              text="Certificados do Windows só aparecem no Windows. Use um arquivo .pfx ou o modo demonstração.")
+        self._msg_cert("Certificados do Windows só aparecem no Windows. Use um arquivo .pfx ou o modo demonstração.")
         if self.origem == "pfx" and self.v_pfx.get():
             self.cb_cert.set(f"Arquivo: {os.path.basename(self.v_pfx.get())}")
 
     def _atualizar_certs(self) -> None:
         self.b_atualizar.configure(state="disabled")
-        self.l_cert.configure(bootstyle="secondary", text="Lendo certificados do Windows…")
+        self._msg_cert("Lendo certificados do Windows…")
 
         def trabalho() -> None:
             try:
@@ -274,18 +419,19 @@ class App:
     def _aplicar_lista(self, lista: list[CertInfo], erro: str | None) -> None:
         self.b_atualizar.configure(state="normal")
         if erro:
-            self.l_cert.configure(bootstyle="danger", text=erro)
+            self._msg_cert(erro, "erro")
             return
         self.certs_win = lista
-        self.cb_cert.configure(values=[f"{c.nome}:{c.cnpj}  (até {c.validade:%d/%m/%Y})" for c in lista])
+        rotulos = [f"{c.nome}:{c.cnpj}" for c in lista]
+        self.cb_cert.configure(values=[r + (f"  (até {c.validade:%d/%m/%Y})" if rotulos.count(r) > 1 else "")
+                                       for r, c in zip(rotulos, lista)])
         if not lista:
-            self.l_cert.configure(bootstyle="warning",
-                                  text="Nenhum certificado e-CNPJ com chave privada encontrado no Windows.")
+            self._msg_cert("Nenhum certificado e-CNPJ com chave privada encontrado no Windows.", "aviso")
             return
         if self.origem == "pfx" and self.v_pfx.get():
             self.cb_cert.set(f"Arquivo: {os.path.basename(self.v_pfx.get())}")
             if not self.cert:
-                self.l_cert.configure(bootstyle="secondary", text="Arquivo .pfx: a senha será pedida ao baixar.")
+                self._msg_cert("Arquivo .pfx: a senha será pedida ao baixar.")
             return  # o usuário está usando um .pfx; não troca por baixo
         for i, c in enumerate(lista):
             if c.thumbprint == self.cfg.cert_thumbprint or len(lista) == 1:
@@ -293,7 +439,7 @@ class App:
                 self._selecionar_win(c)
                 return
         self.cb_cert.set("")
-        self.l_cert.configure(bootstyle="secondary", text="Escolha o certificado na lista.")
+        self._msg_cert("Escolha o certificado na lista.")
 
     def _ao_selecionar_cert(self, _evt=None) -> None:
         i = self.cb_cert.current()
@@ -306,6 +452,15 @@ class App:
         self._mostrar_cert(info)
         self._atualizar_nsu()
 
+    def _garantir_cert(self, demo: bool) -> bool:
+        if demo or self.cert:
+            return True
+        if self.origem == "pfx" and self.v_pfx.get():
+            return self._carregar_certificado(self.v_pfx.get())
+        dialogos.aviso(self.root, "Certificado", "Escolha um certificado na lista (ou um arquivo .pfx).")
+        return False
+
+    # ---------- formulário ----------
     def escolher_pasta(self) -> None:
         p = filedialog.askdirectory(title="Pasta dos XMLs", initialdir=self.v_pasta.get() or None)
         if p:
@@ -316,10 +471,10 @@ class App:
             de = datetime.strptime(self.d_de.entry.get(), FMT).date()
             ate = datetime.strptime(self.d_ate.entry.get(), FMT).date()
         except ValueError:
-            messagebox.showwarning("Período", "Datas inválidas. Use dd/mm/aaaa.", parent=self.root)
+            dialogos.aviso(self.root, "Período", "Datas inválidas. Use o formato dd/mm/aaaa.")
             return None
         if de > ate:
-            messagebox.showwarning("Período", "A data inicial é maior que a final.", parent=self.root)
+            dialogos.aviso(self.root, "Período", "A data inicial é maior que a final.")
             return None
         return de, ate
 
@@ -333,11 +488,17 @@ class App:
         self.cfg.periodo_ate = self.d_ate.entry.get()
         storage.salvar(self.cfg)
 
+    def _bloquear(self, ocupado: bool) -> None:
+        self.rodando = ocupado
+        self.b_baixar.configure(state="disabled" if ocupado else "normal")
+        self.b_cancel.configure(state="normal" if ocupado else "disabled")
+
+    # ---------- download ----------
     def iniciar(self) -> None:
         if self.rodando:
             return
         if not self.v_pasta.get():
-            messagebox.showwarning("Pasta", "Escolha a pasta onde os XMLs serão salvos.", parent=self.root)
+            dialogos.aviso(self.root, "Pasta dos XMLs", "Escolha a pasta onde os XMLs serão salvos.")
             return
         periodo = self._ler_periodo()
         if not periodo:
@@ -347,7 +508,7 @@ class App:
             return
         nsu = self.v_nsu.get().strip()
         if not nsu.isdigit():
-            messagebox.showwarning("NSU", "O NSU deve conter só números.", parent=self.root)
+            dialogos.aviso(self.root, "NSU", "O NSU deve conter só números.")
             return
         self._form_para_cfg()
         cnpj, amb = self._chave_nsu()
@@ -357,17 +518,16 @@ class App:
         elif self.origem == "windows":
             client = DistDFeWindowsClient(self.cert.thumbprint, cnpj, self.v_uf.get(), amb)
         else:
-            client = DistDFeClient(self.cert_path(), self.senha, cnpj, self.v_uf.get(), amb,
+            client = DistDFeClient(self.v_pfx.get(), self.senha, cnpj, self.v_uf.get(), amb,
                                    verify=self.cfg.verify_ssl)
         self.cancel.clear()
-        self.rodando = True
-        self.b_baixar.configure(state="disabled")
-        self.b_cancel.configure(state="normal")
+        self._bloquear(True)
         self._mostrar_pasta = False
         self._atualizar_acoes()
         self.barra.configure(value=0)
-        self.v_status.set("Baixando…")
-        self.l_status.configure(bootstyle="default")
+        self.v_salvos.set("–")
+        self.v_fora.set("–")
+        self._definir_status("Baixando…", "Consultando o Ambiente Nacional. Isso pode levar alguns minutos.")
         self._escrever_log(f"Início: {periodo[0]:%d/%m/%Y} a {periodo[1]:%d/%m/%Y}, NSU {nsu.zfill(15)}"
                            + (" (demonstração)" if demo else ""))
 
@@ -382,18 +542,6 @@ class App:
 
         threading.Thread(target=trabalho, daemon=True).start()
 
-    def cert_path(self) -> str:
-        return self.v_pfx.get()
-
-    def _garantir_cert(self, demo: bool) -> bool:
-        if demo or self.cert:
-            return True
-        if self.origem == "pfx" and self.v_pfx.get():
-            return self._carregar_certificado(self.v_pfx.get())
-        messagebox.showwarning("Certificado", "Escolha um certificado na lista (ou um arquivo .pfx).",
-                               parent=self.root)
-        return False
-
     # ---------- ciência da operação (evento 210210) ----------
     def manifestar(self) -> None:
         if self.rodando:
@@ -406,12 +554,12 @@ class App:
         if not chaves:
             return
         dono = "a empresa (demonstração)" if demo else f"o CNPJ {self.cert.cnpj_formatado}"
-        if not messagebox.askyesno(
-                "Manifestar ciência da operação",
+        if not dialogos.confirmar(
+                self.root, "Manifestar ciência da operação",
                 f"Isto registra na SEFAZ a Ciência da Operação (evento 210210) de {len(chaves)} notas "
                 f"emitidas contra {dono}, no ambiente {self.v_amb.get()}.\n\n"
-                "É um ato fiscal em nome da empresa e não pode ser desfeito.\n\nContinuar?",
-                icon="warning", default="no", parent=self.root):
+                "É um ato fiscal em nome da empresa e não pode ser desfeito.",
+                rotulo_ok="Manifestar", foco_no_cancelar=True):
             return
         self._form_para_cfg()
         if demo:
@@ -422,13 +570,11 @@ class App:
         else:
             man = ManifestadorPfx(self.v_pfx.get(), self.senha, cnpj, amb, verify=self.cfg.verify_ssl)
         self.cancel.clear()
-        self.rodando = True
-        self.b_baixar.configure(state="disabled")
-        self.b_cancel.configure(state="normal")
+        self._bloquear(True)
         self._atualizar_acoes()
         self.barra.configure(value=0)
-        self.v_status.set("Registrando ciência da operação…")
-        self.l_status.configure(bootstyle="default")
+        self._definir_status("Registrando ciência da operação…",
+                             f"Enviando {len(chaves)} eventos assinados ao Ambiente Nacional.")
         self._escrever_log(f"Manifestação: {len(chaves)} notas ({self.v_amb.get()}"
                            + (", demonstração)" if demo else ")"))
 
@@ -440,33 +586,6 @@ class App:
             self.fila.put(("fim_manif", r))
 
         threading.Thread(target=trabalho, daemon=True).start()
-
-    def _finalizar_manifestacao(self, r: ResultadoManifestacao) -> None:
-        self.rodando = False
-        self.b_baixar.configure(state="normal")
-        self.b_cancel.configure(state="disabled")
-        cnpj, amb = self._chave_nsu()
-        if cnpj and r.registradas:
-            self.cfg.remove_pendentes(cnpj, amb, r.registradas)
-            storage.salvar(self.cfg)
-        novas = len(r.registradas) - r.ja_registradas
-        partes = [f"Ciência registrada em {novas} notas"]
-        if r.ja_registradas:
-            partes.append(f"{r.ja_registradas} já estavam registradas")
-        if r.rejeitadas:
-            partes.append(f"{len(r.rejeitadas)} rejeitadas (veja Detalhes)")
-        resumo = " · ".join(partes)
-        if r.registradas:
-            resumo += "\nOs XMLs completos podem levar alguns minutos para ficar disponíveis. Depois, clique em Baixar XML."
-        if r.ok and not r.rejeitadas:
-            self.v_status.set(resumo)
-            self.l_status.configure(bootstyle="success")
-            self.barra.configure(value=100)
-        else:
-            self.v_status.set(f"{r.mensagem}\n{resumo}" if not r.ok else resumo)
-            self.l_status.configure(bootstyle="warning" if (r.cancelado or r.registradas) else "danger")
-        self._atualizar_acoes()
-        self._escrever_log(f"Fim da manifestação: {r.mensagem} | {resumo.replace(chr(10), ' ')}")
 
     # ---------- retorno da thread ----------
     def _poll(self) -> None:
@@ -489,9 +608,7 @@ class App:
         self._poll_id = self.root.after(100, self._poll)
 
     def _finalizar(self, r: Resultado) -> None:
-        self.rodando = False
-        self.b_baixar.configure(state="normal")
-        self.b_cancel.configure(state="disabled")
+        self._bloquear(False)
         cnpj, amb = self._chave_nsu()
         if cnpj:
             if r.ok or r.cancelado or r.salvos or r.nsu_zerado:
@@ -505,23 +622,54 @@ class App:
             partes.append(f"{r.existentes} já existiam")
         if r.fora_periodo:
             partes.append(f"{r.fora_periodo} fora do período")
-        resumo = " · ".join(partes)
+        linhas = [" · ".join(partes)]
         pend = len(self._pendentes())
         if pend:
-            resumo += (f"\n{pend} notas vieram só como resumo. Clique em “Manifestar ciência” "
-                       "para a SEFAZ liberar o XML completo.")
+            linhas.append(f"{pend} notas vieram só como resumo. Clique em “Manifestar ciência” "
+                          "para a SEFAZ liberar o XML completo.")
         if r.nsu_zerado:
-            resumo += "\nO NSU salvo era inválido e foi reiniciado do zero."
+            linhas.append("O NSU salvo era inválido e foi reiniciado do zero.")
+        self.v_salvos.set(str(r.salvos))
+        self.v_fora.set(str(r.fora_periodo))
         if r.ok:
-            self.v_status.set(f"{r.mensagem} {resumo}")
-            self.l_status.configure(bootstyle="success")
+            self._definir_status(r.mensagem.rstrip("."), "\n".join(linhas), "ok")
             self.barra.configure(value=100)
+        elif r.cancelado:
+            self._definir_status("Cancelado", "\n".join(linhas), "aviso")
         else:
-            self.v_status.set(f"{r.mensagem}\n{resumo}")
-            self.l_status.configure(bootstyle="danger" if not r.cancelado else "warning")
+            self._definir_status("Não foi possível concluir", f"{r.mensagem}\n" + "\n".join(linhas), "erro")
         self._mostrar_pasta = bool(r.salvos or r.existentes)
         self._atualizar_acoes()
-        self._escrever_log(f"Fim: {r.mensagem} | {resumo.replace(chr(10), ' ')}")
+        self._escrever_log(f"Fim: {r.mensagem} | {' · '.join(linhas).replace(chr(10), ' ')}")
+
+    def _finalizar_manifestacao(self, r: ResultadoManifestacao) -> None:
+        self._bloquear(False)
+        cnpj, amb = self._chave_nsu()
+        if cnpj and r.registradas:
+            self.cfg.remove_pendentes(cnpj, amb, r.registradas)
+            storage.salvar(self.cfg)
+        novas = len(r.registradas) - r.ja_registradas
+        partes = [f"Ciência registrada em {novas} notas"]
+        if r.ja_registradas:
+            partes.append(f"{r.ja_registradas} já estavam registradas")
+        if r.rejeitadas:
+            partes.append(f"{len(r.rejeitadas)} rejeitadas (veja o registro)")
+        linhas = [" · ".join(partes)]
+        if r.registradas:
+            linhas.append("Os XMLs completos podem levar alguns minutos para ficar disponíveis. "
+                          "Depois, clique em Baixar XML.")
+        detalhe = "\n".join(linhas)
+        if r.ok and not r.rejeitadas:
+            self._definir_status("Ciência registrada", detalhe, "ok")
+            self.barra.configure(value=100)
+        elif r.cancelado:
+            self._definir_status("Cancelado", detalhe, "aviso")
+        elif r.ok or r.registradas:
+            self._definir_status("Concluído com rejeições", detalhe, "aviso")
+        else:
+            self._definir_status("Não foi possível concluir", f"{r.mensagem}\n{detalhe}", "erro")
+        self._atualizar_acoes()
+        self._escrever_log(f"Fim da manifestação: {r.mensagem} | {' · '.join(linhas).replace(chr(10), ' ')}")
 
     def _fechar(self) -> None:
         try:
