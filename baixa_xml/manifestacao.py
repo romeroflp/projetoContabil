@@ -37,6 +37,9 @@ URLS_EVENTO = {
 
 TP_EVENTO_CIENCIA = "210210"
 DESC_CIENCIA = "Ciencia da Operacao"   # sem acento, como o schema pede
+TP_EVENTO_CONFIRMACAO = "210200"       # Confirmação da Operação: manifestação CONCLUSIVA (aceita prazo maior)
+DESC_CONFIRMACAO = "Confirmacao da Operacao"
+DESCRICAO_EVENTO = {TP_EVENTO_CIENCIA: DESC_CIENCIA, TP_EVENTO_CONFIRMACAO: DESC_CONFIRMACAO}
 C_ORGAO_AN = "91"                      # a manifestação é recebida pelo Ambiente Nacional
 MAX_POR_LOTE = 20
 
@@ -48,6 +51,7 @@ ALG_ENVELOPED = "http://www.w3.org/2000/09/xmldsig#enveloped-signature"
 
 STATUS_OK = {135, 136}   # 135: registrado e vinculado à NF-e · 136: registrado, ainda não vinculado
 STATUS_DUPLICADO = 573   # evento já registrado antes (conta como pendência resolvida)
+STATUS_PRAZO = 596       # "Evento apresentado apos o prazo permitido [10 dias]": só o Portal Danfe resolve
 
 
 # ---------------------------------------------------------------- dados
@@ -74,6 +78,7 @@ class ResultadoManifestacao:
     registradas: list[str] = field(default_factory=list)   # chaves resolvidas (novas + já registradas)
     ja_registradas: int = 0
     rejeitadas: dict[str, str] = field(default_factory=dict)  # chave -> "cStat motivo"
+    fora_prazo: list[str] = field(default_factory=list)       # subconjunto de rejeitadas: recusadas por prazo (596)
 
 
 # ---------------------------------------------------------------- XML do evento
@@ -85,8 +90,11 @@ def _validar(chave: str, cnpj: str) -> None:
 
 
 def montar_lote(chaves: list[str], cnpj: str, ambiente: int, id_lote: str | None = None,
-                agora: datetime | None = None) -> str:
-    """envEvento SEM assinatura, com um <evento> 210210 por chave (no máximo 20)."""
+                agora: datetime | None = None, tipo: str = TP_EVENTO_CIENCIA) -> str:
+    """envEvento SEM assinatura, com um <evento> do `tipo` (210210 ciência ou 210200 confirmação) por chave,
+    no máximo 20. A estrutura é a mesma para os dois; só mudam tpEvento, o Id e descEvento."""
+    if tipo not in DESCRICAO_EVENTO:
+        raise ValueError(f"Tipo de evento não suportado: {tipo!r}")
     if not 1 <= len(chaves) <= MAX_POR_LOTE:
         raise ValueError(f"Um lote aceita de 1 a {MAX_POR_LOTE} eventos.")
     agora = agora or datetime.now(timezone(timedelta(hours=-3)))
@@ -96,10 +104,10 @@ def montar_lote(chaves: list[str], cnpj: str, ambiente: int, id_lote: str | None
     for ch in chaves:
         _validar(ch, cnpj)
         eventos.append(
-            f'<evento versao="1.00"><infEvento Id="ID{TP_EVENTO_CIENCIA}{ch}01">'
+            f'<evento versao="1.00"><infEvento Id="ID{tipo}{ch}01">'
             f"<cOrgao>{C_ORGAO_AN}</cOrgao><tpAmb>{ambiente}</tpAmb><CNPJ>{cnpj}</CNPJ><chNFe>{ch}</chNFe>"
-            f"<dhEvento>{dh}</dhEvento><tpEvento>{TP_EVENTO_CIENCIA}</tpEvento><nSeqEvento>1</nSeqEvento>"
-            f'<verEvento>1.00</verEvento><detEvento versao="1.00"><descEvento>{DESC_CIENCIA}</descEvento>'
+            f"<dhEvento>{dh}</dhEvento><tpEvento>{tipo}</tpEvento><nSeqEvento>1</nSeqEvento>"
+            f'<verEvento>1.00</verEvento><detEvento versao="1.00"><descEvento>{DESCRICAO_EVENTO[tipo]}</descEvento>'
             "</detEvento></infEvento></evento>"
         )
     return f'<envEvento xmlns="{NS_NFE}" versao="1.00"><idLote>{id_lote}</idLote>{"".join(eventos)}</envEvento>'
@@ -193,14 +201,15 @@ class ManifestadorPfx:
     """Assina em Python (lxml + cryptography) e envia com requests-pkcs12. Não testado na SEFAZ."""
 
     def __init__(self, pfx_path: str, senha: str, cnpj: str, ambiente: int,
-                 verify=True, timeout: int = 60):
-        self.pfx_path, self.senha, self.cnpj, self.ambiente = pfx_path, senha, cnpj, ambiente
+                 verify=True, timeout: int = 60, tipo: str = TP_EVENTO_CIENCIA):
+        self.pfx_path, self.senha, self.cnpj, self.ambiente, self.tipo = pfx_path, senha, cnpj, ambiente, tipo
         self.verify, self.timeout = verify, timeout
 
     def enviar(self, chaves: list[str]) -> RetornoLote:
         import requests_pkcs12  # import tardio: o modo demonstração não precisa
 
-        assinado = assinar_eventos_pfx(montar_lote(chaves, self.cnpj, self.ambiente), self.pfx_path, self.senha)
+        assinado = assinar_eventos_pfx(montar_lote(chaves, self.cnpj, self.ambiente, tipo=self.tipo),
+                                    self.pfx_path, self.senha)
         r = requests_pkcs12.post(
             URLS_EVENTO[self.ambiente], data=montar_soap(assinado).encode("utf-8"),
             headers={"Content-Type": CONTENT_TYPE_EVENTO},
@@ -261,15 +270,15 @@ class ManifestadorWindows:
     ATENÇÃO: ainda não testado num Windows de verdade nem contra a SEFAZ."""
 
     def __init__(self, thumbprint: str, cnpj: str, ambiente: int, timeout: int = 60,
-                 runner: ws.Runner | None = None):
+                 runner: ws.Runner | None = None, tipo: str = TP_EVENTO_CIENCIA):
         if not re.fullmatch(r"[0-9A-Fa-f]{40}", thumbprint or ""):
             raise SefazError("Identificador (thumbprint) do certificado inválido.")
-        self.thumbprint, self.cnpj, self.ambiente = thumbprint.upper(), cnpj, ambiente
+        self.thumbprint, self.cnpj, self.ambiente, self.tipo = thumbprint.upper(), cnpj, ambiente, tipo
         self.timeout = timeout
         self.runner = runner or (lambda s, e, t: ws.rodar_powershell(s, e, t))
 
     def enviar(self, chaves: list[str]) -> RetornoLote:
-        lote = montar_lote(chaves, self.cnpj, self.ambiente).encode("utf-8")
+        lote = montar_lote(chaves, self.cnpj, self.ambiente, tipo=self.tipo).encode("utf-8")
         with tempfile.NamedTemporaryFile("wb", suffix=".xml", delete=False) as f:
             f.write(lote)
             caminho = f.name
@@ -293,15 +302,15 @@ class ManifestadorWindows:
 class MockManifestador:
     """Para o modo demonstração: registra a ciência no MockClient, que passa a entregar o XML completo."""
 
-    def __init__(self, mock):
-        self.mock = mock
+    def __init__(self, mock, tipo: str = TP_EVENTO_CIENCIA):
+        self.mock, self.tipo = mock, tipo
 
     def enviar(self, chaves: list[str]) -> RetornoLote:
         if self.mock.atraso:
             time.sleep(self.mock.atraso)
         eventos = []
         for ch in chaves:
-            cstat, motivo = self.mock.registrar_ciencia(ch)
+            cstat, motivo = self.mock.registrar_evento(ch, self.tipo)
             eventos.append(RetornoEvento(ch, cstat, motivo, "891000000000001" if cstat == 135 else ""))
         return RetornoLote(128, "Lote de evento processado", eventos)
 
@@ -346,6 +355,8 @@ def manifestar_ciencia(
                     r.ja_registradas += 1
                 else:
                     r.rejeitadas[ch] = f"{ev.cstat} {ev.xmotivo}"
+                    if ev.cstat == STATUS_PRAZO or "prazo" in ev.xmotivo.lower():
+                        r.fora_prazo.append(ch)
                     log(f"Rejeitada {ch}: {ev.cstat} {ev.xmotivo}")
             feitas += len(lote)
             prog(feitas, len(unicas))

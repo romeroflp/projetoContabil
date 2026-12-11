@@ -36,6 +36,28 @@ registrar a **Ciência da Operação**. O app faz isso assim:
 - Com certificado do Windows, **quem assina é o PowerShell** (a chave não sai do Windows; serve A3). Com .pfx,
   assina o Python (biblioteca `lxml`). Algoritmos: RSA-SHA1 e C14N 1.0, que o schema da NF-e fixa.
 
+## Notas fora do prazo (Portal Danfe)
+A SEFAZ só aceita a Ciência da Operação até **10 dias** depois da emissão; depois disso recusa com `cStat 596`
+("Evento apresentado apos o prazo permitido [10 dias]") e a nota nunca chega completa pela Distribuição DF-e.
+Para essas, o app usa a API do Portal Danfe (https://portaldanfe.com/api-danfe), que devolve o XML pela chave.
+
+- **Automático:** ao manifestar, as notas recusadas por 596 saem de "Aguardam ciência" e vão para a lista
+  "fora do prazo"; o app então baixa o XML delas pelo Portal Danfe. O botão **Baixar fora do prazo (N)** repete
+  o processo quando sobrar nota (por exemplo, no dia seguinte).
+- **Limite por minuto:** a API gratuita aceita 60 pedidos por minuto. Quando responde 429, o app **espera 1 minuto
+  e continua de onde parou**, até não sobrar nota que ainda possa dar certo.
+- **O que não se resolve esperando** (o app encerra ou pula, em vez de ficar em laço): nota emitida há mais de 3 meses
+  (`data_fora_da_janela`), chave inexistente (`nao_encontrada`), cota diária de "não encontradas" do IP ou do
+  emitente (`cota_404_ip`, `cota_cnpj`; volta no dia seguinte) e chave de API inválida. Os motivos aparecem no
+  registro e no resumo; as notas não obtidas continuam na lista.
+- **Chave de API (opcional):** em **Avançado**. Só vale para clientes dos planos pagos do Portal Danfe; fica em
+  texto no `config.json`. Sem ela, usa-se a API gratuita.
+- **Testar sem abrir a tela:** copie o registro do app para um `.txt` e rode
+  `python baixar_por_chaves.py log.txt "C:\\XML\\Cliente" --somente-596`. Ele pega as chaves das linhas com 596,
+  baixa pelo Portal Danfe e pula as notas que já estão na pasta.
+- **Demonstração:** no modo demonstração, metade dos resumos é recusada por prazo e o Portal Danfe simulado atinge
+  o limite a cada 5 pedidos (com espera curta), para ver o fluxo e o cooldown sem usar o serviço real.
+
 ## Interface
 Tema escuro com a paleta da SR Contabilidade (azul-marinho `#011941` e azul `#0A5BBD`, em `baixa_xml/tema.py`).
 A janela abre em 1120×780, centralizada (e menor, se a tela for pequena). À esquerda ficam certificado, pasta e
@@ -70,7 +92,22 @@ Dicas:
 - Depois de mudar o código, gere o executável de novo.
 - Se o antivírus bloquear o `.exe` recém-gerado, é um falso positivo comum em executáveis do PyInstaller; adicione uma
   exceção ou use `--onedir`.
-- Para colocar um ícone no `.exe`, acrescente `--icon seu_icone.ico`.
+- Para trocar o ícone do `.exe`, veja a seção abaixo.
+
+## Trocar o ícone do executável
+O ícone do arquivo `.exe` (o que aparece no Explorer e no atalho) é definido na hora de gerar o executável.
+1. Tenha uma imagem **quadrada** (PNG, de preferência com fundo transparente e pelo menos 256×256).
+2. Converta para `.ico`, na pasta do projeto: `python png_para_ico.py minha_logo.png`. Isso cria o `icone.ico`
+   (com os tamanhos 16 a 256, que o Windows usa em lugares diferentes). Se preferir, use um conversor online de PNG
+   para ICO e salve o arquivo com o nome `icone.ico` ao lado do `run.py`.
+3. Rode o `gerar_exe.bat` de novo. Se existir `icone.ico` na pasta, ele usa o arquivo sozinho (o terminal mostra
+   "Usando o icone"). No comando manual, acrescente `--icon icone.ico` antes de `run.py`.
+
+Para voltar ao ícone padrão, apague ou renomeie o `icone.ico` e gere de novo.
+
+Se o ícone antigo continuar aparecendo, é o cache do Windows: copie o `.exe` para outra pasta ou mude o nome dele.
+O `--icon` troca só o ícone do **arquivo**. O ícone da janela e da barra de tarefas com o programa aberto continua
+o padrão (ele é definido dentro do programa, em outra etapa).
 
 ## Testes automáticos
 ```

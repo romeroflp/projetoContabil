@@ -152,9 +152,11 @@ class MockClient:
     As datas de emissão se espalham por ~60 dias para dar para testar o filtro de período.
     Depois de `registrar_ciencia`, o resumo vira procNFe (XML completo) em um NSU novo, como na SEFAZ."""
 
-    def __init__(self, total=120, lote=50, inicio=date(2026, 9, 15), atraso=0.0):
+    def __init__(self, total=120, lote=50, inicio=date(2026, 9, 15), atraso=0.0, prazo_10_dias=False):
         self.total, self.lote, self.inicio, self.atraso = total, lote, inicio, atraso
-        self.manifestadas: list[str] = []  # chaves com ciência registrada (viram NSUs novos)
+        self.prazo_10_dias = prazo_10_dias  # True: 1 em cada 2 resumos é recusado por prazo (cStat 596)
+        self.manifestadas: list[str] = []  # chaves com ciência/confirmação registrada (viram NSUs novos)
+        self._eventos: set[tuple[str, str]] = set()  # (chave, tipo) já registrados
 
     @property
     def total_atual(self) -> int:
@@ -182,15 +184,23 @@ class MockClient:
                "</protNFe></nfeProc>")
         return Documento(f"{n:015d}", "procNFe_v4.00.xsd", xml)
 
-    def registrar_ciencia(self, chave: str) -> tuple[int, str]:
-        """Devolve (cStat, xMotivo) como o RecepcaoEvento faria."""
+    def registrar_evento(self, chave: str, tipo: str = "210210") -> tuple[int, str]:
+        """Devolve (cStat, xMotivo) como o RecepcaoEvento faria. A ciência (210210) tem prazo de 10 dias
+        (recusa 596 quando `prazo_10_dias`); a confirmação (210200) aceita prazo maior e é sempre aceita."""
         n = int(chave[25:34]) if re.fullmatch(r"\d{44}", chave) else 0
         if not (1 <= n <= self.total) or n % 3 != 0 or self._chave(n) != chave:
             return 217, "Rejeicao: NF-e nao consta na base de dados da SEFAZ"
-        if chave in self.manifestadas:
+        if (chave, tipo) in self._eventos:
             return 573, "Rejeicao: Duplicidade de evento"
-        self.manifestadas.append(chave)
+        if tipo == "210210" and self.prazo_10_dias and n % 6 == 0:
+            return 596, "Rejeicao: Evento apresentado apos o prazo permitido para o evento: [10 dias]"
+        self._eventos.add((chave, tipo))
+        if chave not in self.manifestadas:       # qualquer manifestação libera o XML completo, com NSU novo
+            self.manifestadas.append(chave)
         return 135, "Evento registrado e vinculado a NF-e"
+
+    def registrar_ciencia(self, chave: str) -> tuple[int, str]:
+        return self.registrar_evento(chave, "210210")
 
     def consultar(self, ult_nsu: str) -> Lote:
         if self.atraso:

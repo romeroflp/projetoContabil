@@ -17,8 +17,9 @@ import ttkbootstrap as ttk
 from . import dialogos, storage, tema
 from .certificado import CertificadoError, CertInfo, ler_certificado
 from .downloader import Resultado, baixar
-from .manifestacao import (ManifestadorPfx, ManifestadorWindows, MockManifestador, ResultadoManifestacao,
-                           manifestar_ciencia)
+from .manifestacao import (TP_EVENTO_CIENCIA, TP_EVENTO_CONFIRMACAO, ManifestadorPfx, ManifestadorWindows,
+                           MockManifestador, ResultadoManifestacao, manifestar_ciencia)
+from .portaldanfe import MockPortalClient, PortalDanfeClient, ResultadoPortal, baixar_pelo_portal
 from .sefaz import NSU_ZERO, UF_CODIGO, DistDFeClient, MockClient
 from .windows_store import IS_WINDOWS, DistDFeWindowsClient, listar_certificados_windows
 
@@ -72,6 +73,7 @@ class App:
         self._mock: MockClient | None = None  # a base simulada precisa persistir entre baixar e manifestar
         self._mostrar_pasta = False
         self._avanc_visivel = False
+        self._tipo_manif = TP_EVENTO_CIENCIA  # evento da manifestação em andamento
 
         self._definir_id_do_app()
         self.root = ttk.Window(title="SR Contabilidade · Download de XML NF-e")  # o tema escuro vem de tema.aplicar
@@ -90,6 +92,8 @@ class App:
         self.v_salvos = tk.StringVar(value="–")
         self.v_fora = tk.StringVar(value="–")
         self.v_pend = tk.StringVar(value="0")
+        self.v_pd_key = tk.StringVar(value=self.cfg.portaldanfe_api_key)
+        self.cooldown_s = 60.0  # espera ao atingir o limite por minuto do Portal Danfe
         self._montar()
         self._atualizar_nsu()
         self._poll_id = self.root.after(100, self._poll)
@@ -250,6 +254,10 @@ class App:
                                   tema.SUPERFICIE)
         self.b_manif = ttk.Button(self.f_acoes, text="Manifestar ciência", bootstyle="info-outline",
                                   command=self.manifestar)
+        self.b_portal = ttk.Button(self.f_acoes, text="Baixar fora do prazo", bootstyle="info-outline",
+                                   command=self.baixar_fora_prazo)
+        self.b_confirmar = ttk.Button(self.f_acoes, text="Confirmar operação", bootstyle="info-outline",
+                                      command=self.confirmar_operacao)
 
         # avançado (recolhido): NSU, pendentes e modo demonstração
         self.f_avanc = tk.Frame(c, bg=tema.SUPERFICIE)
@@ -265,6 +273,10 @@ class App:
             row=2, column=0, columnspan=3, sticky="w", pady=(14, 0))
         ttk.Button(self.f_avanc, text="Limpar pendentes", bootstyle="secondary-outline",
                    command=self._limpar_pendentes).grid(row=2, column=3, sticky="e", pady=(14, 0))
+        self._rotulo(self.f_avanc, "Chave API Portal Danfe (opcional)").grid(
+            row=3, column=0, columnspan=2, sticky="w", pady=(14, 0))
+        ttk.Entry(self.f_avanc, textvariable=self.v_pd_key, show="•", width=24).grid(
+            row=3, column=2, columnspan=2, sticky="ew", padx=(10, 0), pady=(14, 0))
 
         titulo_log = tk.Frame(c, bg=tema.SUPERFICIE)
         titulo_log.grid(row=6, column=0, sticky="ew", pady=(20, 6))
@@ -337,30 +349,42 @@ class App:
         cnpj, amb = self._chave_nsu()
         return self.cfg.get_pendentes(cnpj, amb) if cnpj else []
 
+    def _fora_prazo(self) -> list[str]:
+        cnpj, amb = self._chave_nsu()
+        return self.cfg.get_fora_prazo(cnpj, amb) if cnpj else []
+
     def _atualizar_acoes(self) -> None:
-        n = len(self._pendentes())
+        n, nfp = len(self._pendentes()), len(self._fora_prazo())
         self.v_pend.set(str(n))
-        self.b_abrir.pack_forget()
-        self.b_manif.pack_forget()
-        if self._mostrar_pasta:
-            self.b_abrir.pack(side="left", padx=(0, 6))
+        for botao in (self.b_abrir, self.b_manif, self.b_portal, self.b_confirmar):
+            botao.grid_remove()
+        estado = "disabled" if self.rodando else "normal"
+        # duas linhas, para caber na coluna: ciência e pasta em cima; Portal Danfe e confirmação embaixo
         if n:
-            self.b_manif.configure(text=f"Manifestar ciência ({n})", state="disabled" if self.rodando else "normal")
-            self.b_manif.pack(side="left", padx=12)
-        if self._mostrar_pasta or n:
+            self.b_manif.configure(text=f"Manifestar ciência ({n})", state=estado)
+            self.b_manif.grid(row=0, column=0, sticky="w", padx=(0, 14), pady=(0, 8))
+        if self._mostrar_pasta:
+            self.b_abrir.grid(row=0, column=1, sticky="w", pady=(0, 8))
+        if nfp:
+            self.b_portal.configure(text=f"Baixar fora do prazo ({nfp})", state=estado)
+            self.b_portal.grid(row=1, column=0, sticky="w", padx=(0, 14))
+            self.b_confirmar.configure(text=f"Confirmar operação ({nfp})", state=estado)
+            self.b_confirmar.grid(row=1, column=1, sticky="w")
+        if self._mostrar_pasta or n or nfp:
             self.f_acoes.grid(row=4, column=0, sticky="w", pady=(16, 0))
         else:
             self.f_acoes.grid_remove()
 
     def _limpar_pendentes(self) -> None:
         cnpj, amb = self._chave_nsu()
-        n = len(self._pendentes())
-        if not n or not dialogos.confirmar(
+        n, nfp = len(self._pendentes()), len(self._fora_prazo())
+        if not (n or nfp) or not dialogos.confirmar(
                 self.root, "Limpar pendentes",
-                f"Esquecer as {n} notas que aguardam ciência da operação? Nada é enviado à SEFAZ.",
-                rotulo_ok="Limpar"):
+                f"Esquecer {n} notas que aguardam ciência e {nfp} que aguardam o Portal Danfe? "
+                "Nada é enviado a ninguém.", rotulo_ok="Limpar"):
             return
         self.cfg.remove_pendentes(cnpj, amb, self._pendentes())
+        self.cfg.remove_fora_prazo(cnpj, amb, self._fora_prazo())
         storage.salvar(self.cfg)
         self._atualizar_acoes()
 
@@ -486,6 +510,7 @@ class App:
         self.cfg.ambiente = AMBIENTES[self.v_amb.get()]
         self.cfg.periodo_de = self.d_de.entry.get()
         self.cfg.periodo_ate = self.d_ate.entry.get()
+        self.cfg.portaldanfe_api_key = self.v_pd_key.get().strip()
         storage.salvar(self.cfg)
 
     def _bloquear(self, ocupado: bool) -> None:
@@ -513,7 +538,7 @@ class App:
         self._form_para_cfg()
         cnpj, amb = self._chave_nsu()
         if demo:
-            self._mock = self._mock or MockClient(atraso=0.5)
+            self._mock = self._mock or MockClient(atraso=0.5, prazo_10_dias=True)
             client = self._mock
         elif self.origem == "windows":
             client = DistDFeWindowsClient(self.cert.thumbprint, cnpj, self.v_uf.get(), amb)
@@ -544,39 +569,55 @@ class App:
 
     # ---------- ciência da operação (evento 210210) ----------
     def manifestar(self) -> None:
-        if self.rodando:
+        """Ciência da Operação (210210) das notas que aguardam ciência."""
+        self._manifestar(TP_EVENTO_CIENCIA, self._pendentes())
+
+    def confirmar_operacao(self) -> None:
+        """Confirmação da Operação (210200) das notas que a ciência não alcança mais (prazo de 10 dias)."""
+        self._manifestar(TP_EVENTO_CONFIRMACAO, self._fora_prazo())
+
+    def _manifestar(self, tipo: str, chaves: list[str]) -> None:
+        if self.rodando or not chaves:
             return
         demo = self.v_demo.get()
         if not self._garantir_cert(demo):
             return
         cnpj, amb = self._chave_nsu()
-        chaves = self._pendentes()
-        if not chaves:
-            return
+        confirmacao = tipo == TP_EVENTO_CONFIRMACAO
         dono = "a empresa (demonstração)" if demo else f"o CNPJ {self.cert.cnpj_formatado}"
-        if not dialogos.confirmar(
-                self.root, "Manifestar ciência da operação",
-                f"Isto registra na SEFAZ a Ciência da Operação (evento 210210) de {len(chaves)} notas "
-                f"emitidas contra {dono}, no ambiente {self.v_amb.get()}.\n\n"
-                "É um ato fiscal em nome da empresa e não pode ser desfeito.",
-                rotulo_ok="Manifestar", foco_no_cancelar=True):
+        if confirmacao:
+            titulo = "Confirmar a operação (evento 210200)"
+            texto = (f"Isto registra na SEFAZ a CONFIRMAÇÃO DA OPERAÇÃO (evento 210200) de {len(chaves)} notas "
+                     f"emitidas contra {dono}, no ambiente {self.v_amb.get()}.\n\n"
+                     "Diferente da ciência, é uma manifestação conclusiva: declara ao Fisco que a operação "
+                     "ocorreu como descrito na nota. Use só se o cliente confirmou essas operações. "
+                     "Não pode ser desfeita (a retificação, quando permitida, tem prazo curto).")
+            rotulo = "Confirmar operação"
+        else:
+            titulo = "Manifestar ciência da operação"
+            texto = (f"Isto registra na SEFAZ a Ciência da Operação (evento 210210) de {len(chaves)} notas "
+                     f"emitidas contra {dono}, no ambiente {self.v_amb.get()}.\n\n"
+                     "É um ato fiscal em nome da empresa e não pode ser desfeito.")
+            rotulo = "Manifestar"
+        if not dialogos.confirmar(self.root, titulo, texto, rotulo_ok=rotulo, foco_no_cancelar=True):
             return
         self._form_para_cfg()
         if demo:
-            self._mock = self._mock or MockClient(atraso=0.5)
-            man = MockManifestador(self._mock)
+            self._mock = self._mock or MockClient(atraso=0.5, prazo_10_dias=True)
+            man = MockManifestador(self._mock, tipo=tipo)
         elif self.origem == "windows":
-            man = ManifestadorWindows(self.cert.thumbprint, cnpj, amb)
+            man = ManifestadorWindows(self.cert.thumbprint, cnpj, amb, tipo=tipo)
         else:
-            man = ManifestadorPfx(self.v_pfx.get(), self.senha, cnpj, amb, verify=self.cfg.verify_ssl)
+            man = ManifestadorPfx(self.v_pfx.get(), self.senha, cnpj, amb, verify=self.cfg.verify_ssl, tipo=tipo)
+        self._tipo_manif = tipo
         self.cancel.clear()
         self._bloquear(True)
         self._atualizar_acoes()
         self.barra.configure(value=0)
-        self._definir_status("Registrando ciência da operação…",
+        self._definir_status("Confirmando a operação…" if confirmacao else "Registrando ciência da operação…",
                              f"Enviando {len(chaves)} eventos assinados ao Ambiente Nacional.")
-        self._escrever_log(f"Manifestação: {len(chaves)} notas ({self.v_amb.get()}"
-                           + (", demonstração)" if demo else ")"))
+        self._escrever_log(f"{'Confirmação da operação (210200)' if confirmacao else 'Ciência da operação (210210)'}: "
+                           f"{len(chaves)} notas ({self.v_amb.get()}" + (", demonstração)" if demo else ")"))
 
         def trabalho() -> None:
             r = manifestar_ciencia(man, chaves,
@@ -603,6 +644,8 @@ class App:
                     self._finalizar(item[1])
                 elif item[0] == "fim_manif":
                     self._finalizar_manifestacao(item[1])
+                elif item[0] == "fim_portal":
+                    self._finalizar_portal(item[1])
         except queue.Empty:
             pass
         self._poll_id = self.root.after(100, self._poll)
@@ -645,31 +688,121 @@ class App:
     def _finalizar_manifestacao(self, r: ResultadoManifestacao) -> None:
         self._bloquear(False)
         cnpj, amb = self._chave_nsu()
-        if cnpj and r.registradas:
-            self.cfg.remove_pendentes(cnpj, amb, r.registradas)
+        confirmacao = self._tipo_manif == TP_EVENTO_CONFIRMACAO
+        if cnpj and confirmacao:
+            if r.registradas:
+                self.cfg.remove_fora_prazo(cnpj, amb, r.registradas)   # a SEFAZ vai entregar o XML completo
+                storage.salvar(self.cfg)
+        elif cnpj and (r.registradas or r.fora_prazo):
+            self.cfg.remove_pendentes(cnpj, amb, r.registradas + r.fora_prazo)
+            self.cfg.add_fora_prazo(cnpj, amb, r.fora_prazo)  # SEFAZ não aceita mais ciência: Portal Danfe
             storage.salvar(self.cfg)
+        fora = [] if confirmacao else r.fora_prazo
+        outras = len(r.rejeitadas) - len(fora)
         novas = len(r.registradas) - r.ja_registradas
-        partes = [f"Ciência registrada em {novas} notas"]
+        rotulo_ok = "Operação confirmada" if confirmacao else "Ciência registrada"
+        partes = [f"{rotulo_ok} em {novas} notas"]
         if r.ja_registradas:
             partes.append(f"{r.ja_registradas} já estavam registradas")
-        if r.rejeitadas:
-            partes.append(f"{len(r.rejeitadas)} rejeitadas (veja o registro)")
+        if fora:
+            partes.append(f"{len(fora)} fora do prazo de 10 dias (seguem para o Portal Danfe)")
+        if outras:
+            partes.append(f"{outras} rejeitadas (veja o registro)")
         linhas = [" · ".join(partes)]
         if r.registradas:
             linhas.append("Os XMLs completos podem levar alguns minutos para ficar disponíveis. "
                           "Depois, clique em Baixar XML.")
         detalhe = "\n".join(linhas)
-        if r.ok and not r.rejeitadas:
-            self._definir_status("Ciência registrada", detalhe, "ok")
+        if r.ok and not outras:
+            self._definir_status(rotulo_ok if r.registradas else "Fora do prazo de 10 dias", detalhe, "ok")
             self.barra.configure(value=100)
         elif r.cancelado:
             self._definir_status("Cancelado", detalhe, "aviso")
-        elif r.ok or r.registradas:
+        elif r.ok or r.registradas or fora:
             self._definir_status("Concluído com rejeições", detalhe, "aviso")
         else:
             self._definir_status("Não foi possível concluir", f"{r.mensagem}\n{detalhe}", "erro")
         self._atualizar_acoes()
         self._escrever_log(f"Fim da manifestação: {r.mensagem} | {' · '.join(linhas).replace(chr(10), ' ')}")
+        if fora and not r.cancelado:
+            self.root.after(400, self.baixar_fora_prazo)  # encadeia: baixa pelo Portal Danfe
+
+    # ---------- notas fora do prazo: Portal Danfe ----------
+    def baixar_fora_prazo(self) -> None:
+        if self.rodando:
+            return
+        cnpj, amb = self._chave_nsu()
+        chaves = self._fora_prazo()
+        if not chaves:
+            return
+        if not self.v_pasta.get():
+            dialogos.aviso(self.root, "Pasta dos XMLs", "Escolha a pasta onde os XMLs serão salvos.")
+            return
+        demo = self.v_demo.get()
+        self._form_para_cfg()
+        if demo:
+            self._mock = self._mock or MockClient(atraso=0.5, prazo_10_dias=True)
+            client, espera, pausa = MockPortalClient(self._mock), min(self.cooldown_s, 2.0), 0.0
+        else:
+            client, espera, pausa = PortalDanfeClient(self.cfg.portaldanfe_api_key), self.cooldown_s, 1.0
+        self.cancel.clear()
+        self._bloquear(True)
+        self._atualizar_acoes()
+        self.barra.configure(value=0)
+        self._definir_status(
+            "Baixando fora do prazo…",
+            f"Consultando o Portal Danfe ({len(chaves)} notas). Ao atingir o limite por minuto, "
+            f"o app espera {espera:.0f} s e continua sozinho.")
+        self._escrever_log(f"Portal Danfe: {len(chaves)} notas" + (" (demonstração)" if demo else ""))
+        pasta = self.v_pasta.get()  # ler aqui: o tkinter não pode ser acessado de dentro da thread
+
+        def trabalho() -> None:
+            r = baixar_pelo_portal(client, chaves, pasta,
+                                   on_log=lambda m: self.fila.put(("log", m)),
+                                   on_progress=lambda a, b: self.fila.put(("prog", a, b)),
+                                   cancel=self.cancel, espera=espera, pausa=pausa)
+            self.fila.put(("fim_portal", r))
+
+        threading.Thread(target=trabalho, daemon=True).start()
+
+    def _finalizar_portal(self, r: ResultadoPortal) -> None:
+        self._bloquear(False)
+        cnpj, amb = self._chave_nsu()
+        if cnpj and (r.baixadas or r.ja_existiam):
+            self.cfg.remove_fora_prazo(cnpj, amb, r.baixadas + r.ja_existiam)
+            storage.salvar(self.cfg)
+        partes = [f"{len(r.baixadas)} baixadas pelo Portal Danfe"]
+        if r.ja_existiam:
+            partes.append(f"{len(r.ja_existiam)} já existiam")
+        if r.falhas:
+            partes.append(f"{len(r.falhas)} não obtidas (veja o registro)")
+        if r.restantes:
+            partes.append(f"{len(r.restantes)} ainda pendentes")
+        if r.esperas:
+            partes.append(f"{r.esperas} esperas por limite")
+        linhas = [" · ".join(partes)]
+        if r.falhas:
+            codigos: dict[str, int] = {}
+            for motivo in r.falhas.values():
+                cod = motivo.split(":")[0]
+                codigos[cod] = codigos.get(cod, 0) + 1
+            linhas.append("Motivos: " + ", ".join(f"{n}× {c}" for c, n in sorted(codigos.items())))
+        if r.mensagem and r.mensagem != "Concluído." and not r.cancelado:
+            linhas.append(r.mensagem)
+        detalhe = "\n".join(linhas)
+        if r.ok and not r.falhas:
+            self._definir_status("Concluído", detalhe, "ok")
+            self.barra.configure(value=100)
+        elif r.cancelado:
+            self._definir_status("Cancelado", detalhe, "aviso")
+        elif r.ok:
+            self._definir_status("Concluído com pendências", detalhe, "aviso")
+            self.barra.configure(value=100)
+        else:
+            self._definir_status("Interrompido", detalhe, "erro")
+        self._mostrar_pasta = self._mostrar_pasta or bool(r.baixadas)
+        self._atualizar_acoes()
+        self._escrever_log(f"Fim do Portal Danfe: {' · '.join(linhas).replace(chr(10), ' ')}")
 
     def _fechar(self) -> None:
         try:
